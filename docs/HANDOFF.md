@@ -48,3 +48,11 @@ node C:\projects\webApp\webapp-kit\tools\stability-smoke.mjs id-umkm-tax
 ## 已知限制與下一步
 - 實機 iPhone Safari / Android Chrome「加入主畫面」安裝測試待由實機或 GH 發布員上線後補測。
 - 待轉正式版（移除 `Beta`）前，須通過 5 角色黑盒假人驗貨（Persona QA）並評估補齊全 18 語系 UI。
+
+## GitHub 發布紀錄（GH 發布員）
+- **發布時間**：2026-12-27T02:07:03.505Z
+- **GitHub 儲存庫**：https://github.com/peterkuo/id-umkm-tax（Public，分支 `main`）
+- **Pages 來源**：`main` 根目錄（`/`）
+- **正式網址**：https://peterkuo.github.io/id-umkm-tax/
+- **發布版號**：v001
+- **公關佇列**：已透過 `publish-app.mjs id-umkm-tax --sync --queue` 投遞至 `webApps` 待合批收錄。
