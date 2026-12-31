@@ -1,0 +1,793 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "id-umkm-tax",
+  "cases": [
+    {
+      "id": "ID-UMKM-LAW-CASE-1",
+      "kind": "boundary",
+      "origin": "official-example",
+      "ruleVersion": "id-umkm-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "S1: https://www.pajak.go.id/id/pph-final-umkm",
+        "docs/LAW-SPEC.md Case 1"
+      ],
+      "input": {
+        "taxpayerType": "individual",
+        "priorYtd": "0",
+        "m1": "500000000",
+        "m2": "0",
+        "m3": "0",
+        "m4": "0",
+        "m5": "0",
+        "m6": "0",
+        "m7": "0",
+        "m8": "0",
+        "m9": "0",
+        "m10": "0",
+        "m11": "0",
+        "m12": "0"
+      },
+      "expected": {
+        "eligible": true,
+        "taxableTurnover": "0",
+        "pphFinalIdr": "0",
+        "totalPeriodTax": "0",
+        "totalAnnualTax": "0",
+        "freeAllowanceUsed": "500000000",
+        "remainingFreeQuota": "0",
+        "crossingMonth": "0",
+        "status": "free"
+      },
+      "derivation": [
+        "WP OP cumulative turnover = Rp 500,000,000 <= Rp 500,000,000 tax-free threshold.",
+        "taxableTurnover = max(0, 500,000,000 - 500,000,000) = Rp 0.",
+        "pphFinalIdr = 0 * 0.5% = Rp 0."
+      ]
+    },
+    {
+      "id": "ID-UMKM-LAW-CASE-2",
+      "kind": "normal",
+      "origin": "official-example",
+      "ruleVersion": "id-umkm-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "S1: https://www.pajak.go.id/id/pph-final-umkm",
+        "docs/LAW-SPEC.md Case 2"
+      ],
+      "input": {
+        "taxpayerType": "individual",
+        "priorYtd": "0",
+        "m1": "550000000",
+        "m2": "0",
+        "m3": "0",
+        "m4": "0",
+        "m5": "0",
+        "m6": "0",
+        "m7": "0",
+        "m8": "0",
+        "m9": "0",
+        "m10": "0",
+        "m11": "0",
+        "m12": "0"
+      },
+      "expected": {
+        "eligible": true,
+        "taxableTurnover": "50000000",
+        "pphFinalIdr": "250000",
+        "totalPeriodTax": "250000",
+        "totalAnnualTax": "250000",
+        "crossingMonth": "1",
+        "status": "active"
+      },
+      "derivation": [
+        "WP OP turnover = Rp 550,000,000; exemption = Rp 500,000,000.",
+        "taxableTurnover = 550,000,000 - 500,000,000 = Rp 50,000,000.",
+        "pphFinalIdr = round_half_up(50,000,000 * 5 / 1000) = Rp 250,000."
+      ]
+    },
+    {
+      "id": "ID-UMKM-LAW-CASE-3",
+      "kind": "normal",
+      "origin": "official-example",
+      "ruleVersion": "id-umkm-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "S1: https://www.pajak.go.id/id/pph-final-umkm",
+        "docs/LAW-SPEC.md Case 3"
+      ],
+      "input": {
+        "taxpayerType": "individual",
+        "priorYtd": "0",
+        "m1": "1200000000",
+        "m2": "0",
+        "m3": "0",
+        "m4": "0",
+        "m5": "0",
+        "m6": "0",
+        "m7": "0",
+        "m8": "0",
+        "m9": "0",
+        "m10": "0",
+        "m11": "0",
+        "m12": "0"
+      },
+      "expected": {
+        "eligible": true,
+        "taxableTurnover": "700000000",
+        "pphFinalIdr": "3500000",
+        "totalPeriodTax": "3500000",
+        "totalAnnualTax": "3500000",
+        "headroomToCap": "3600000000",
+        "status": "active"
+      },
+      "derivation": [
+        "WP OP turnover = Rp 1,200,000,000; exemption = Rp 500,000,000.",
+        "taxableTurnover = 1,200,000,000 - 500,000,000 = Rp 700,000,000.",
+        "pphFinalIdr = 700,000,000 * 5 / 1000 = Rp 3,500,000."
+      ]
+    },
+    {
+      "id": "ID-UMKM-LAW-CASE-4",
+      "kind": "normal",
+      "origin": "official-example",
+      "ruleVersion": "id-umkm-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "S2: PP No. 55/2022",
+        "PP No. 20/2026 (eligible entities: PT Perorangan/Koperasi/transitional)",
+        "docs/LAW-SPEC.md Case 4"
+      ],
+      "input": {
+        "taxpayerType": "entity",
+        "priorYtd": "0",
+        "m1": "500000000",
+        "m2": "0",
+        "m3": "0",
+        "m4": "0",
+        "m5": "0",
+        "m6": "0",
+        "m7": "0",
+        "m8": "0",
+        "m9": "0",
+        "m10": "0",
+        "m11": "0",
+        "m12": "0"
+      },
+      "expected": {
+        "eligible": true,
+        "exemptionCap": "0",
+        "taxableTurnover": "500000000",
+        "pphFinalIdr": "2500000",
+        "totalPeriodTax": "2500000",
+        "totalAnnualTax": "2500000",
+        "remainingFreeQuota": "0",
+        "effectiveRateBps": "50",
+        "status": "active"
+      },
+      "derivation": [
+        "Eligible entity (PT Perorangan, Koperasi, or pre-2026-04-22 transitional CV/PT) has Rp 0 tax-free threshold.",
+        "taxableTurnover = Rp 500,000,000.",
+        "pphFinalIdr = 500,000,000 * 5 / 1000 = Rp 2,500,000 (0.50% = 50 bps)."
+      ]
+    },
+    {
+      "id": "ID-UMKM-LAW-CASE-5",
+      "kind": "boundary",
+      "origin": "official-example",
+      "ruleVersion": "id-umkm-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "S2: PP No. 55/2022",
+        "docs/LAW-SPEC.md Case 5"
+      ],
+      "input": {
+        "taxpayerType": "individual",
+        "priorYtd": "4800000000",
+        "m1": "0",
+        "m2": "0",
+        "m3": "0",
+        "m4": "0",
+        "m5": "0",
+        "m6": "0",
+        "m7": "0",
+        "m8": "0",
+        "m9": "0",
+        "m10": "0",
+        "m11": "0",
+        "m12": "0"
+      },
+      "expected": {
+        "eligible": true,
+        "taxableTurnover": "4300000000",
+        "pphFinalIdr": "21500000",
+        "totalAnnualTax": "21500000",
+        "headroomToCap": "0",
+        "overCapBy": "0",
+        "status": "near"
+      },
+      "derivation": [
+        "WP OP at exact Rp 4,800,000,000 cap -> eligible remains true.",
+        "taxableTurnover = 4,800,000,000 - 500,000,000 = Rp 4,300,000,000.",
+        "pphFinalIdr = 4,300,000,000 * 5 / 1000 = Rp 21,500,000."
+      ]
+    },
+    {
+      "id": "ID-UMKM-OP-UNDER-500M",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-umkm-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "S1: PP 55/2022 Art. 60"
+      ],
+      "input": {
+        "taxpayerType": "individual",
+        "priorYtd": "0",
+        "m1": "35000000",
+        "m2": "35000000",
+        "m3": "35000000",
+        "m4": "35000000",
+        "m5": "35000000",
+        "m6": "35000000",
+        "m7": "35000000",
+        "m8": "35000000",
+        "m9": "35000000",
+        "m10": "35000000",
+        "m11": "35000000",
+        "m12": "35000000"
+      },
+      "expected": {
+        "totalAnnualGross": "420000000",
+        "totalPeriodTax": "0",
+        "remainingFreeQuota": "80000000",
+        "crossingMonth": "0",
+        "status": "free"
+      },
+      "derivation": [
+        "12 * 35,000,000 = Rp 420,000,000 <= Rp 500,000,000.",
+        "Tax = Rp 0; remaining free quota = 500,000,000 - 420,000,000 = Rp 80,000,000."
+      ]
+    },
+    {
+      "id": "ID-UMKM-OP-CROSS-M10",
+      "kind": "normal",
+      "origin": "historical-regression",
+      "ruleVersion": "id-umkm-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "S1: PP 55/2022 Art. 60",
+        "id-umkm-tax/tools/verify.mjs"
+      ],
+      "input": {
+        "taxpayerType": "individual",
+        "priorYtd": "0",
+        "m1": "55000000",
+        "m2": "55000000",
+        "m3": "55000000",
+        "m4": "55000000",
+        "m5": "55000000",
+        "m6": "55000000",
+        "m7": "55000000",
+        "m8": "55000000",
+        "m9": "55000000",
+        "m10": "55000000",
+        "m11": "55000000",
+        "m12": "55000000"
+      },
+      "expected": {
+        "totalAnnualGross": "660000000",
+        "crossingMonth": "10",
+        "m9_tax": "0",
+        "m10_taxable": "50000000",
+        "m10_tax": "250000",
+        "m11_tax": "275000",
+        "m12_tax": "275000",
+        "totalPeriodTax": "800000",
+        "totalAnnualTax": "800000",
+        "status": "active"
+      },
+      "derivation": [
+        "M1..M9 cum = 9 * 55,000,000 = 495,000,000 <= 500,000,000 -> M9 tax = Rp 0.",
+        "M10 cum = 550,000,000 -> taxable excess = 50,000,000 -> tax = Rp 250,000.",
+        "M11 & M12 each 55,000,000 * 0.5% = Rp 275,000.",
+        "Total period tax = 250,000 + 275,000 + 275,000 = Rp 800,000."
+      ]
+    },
+    {
+      "id": "ID-UMKM-CARRY-YTD-CROSS",
+      "kind": "boundary",
+      "origin": "historical-regression",
+      "ruleVersion": "id-umkm-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "S1: PP 55/2022 Art. 60"
+      ],
+      "input": {
+        "taxpayerType": "individual",
+        "priorYtd": "460000000",
+        "m1": "70000000",
+        "m2": "0",
+        "m3": "0",
+        "m4": "0",
+        "m5": "0",
+        "m6": "0",
+        "m7": "0",
+        "m8": "0",
+        "m9": "0",
+        "m10": "0",
+        "m11": "0",
+        "m12": "0"
+      },
+      "expected": {
+        "m1_freeUsed": "40000000",
+        "m1_taxable": "30000000",
+        "m1_tax": "150000",
+        "crossingMonth": "1",
+        "totalPeriodTax": "150000",
+        "totalAnnualTax": "150000"
+      },
+      "derivation": [
+        "priorYtd = 460,000,000 leaves 40,000,000 tax-free quota.",
+        "M1 gross = 70,000,000 -> freeUsed = 40,000,000, taxable = 30,000,000.",
+        "M1 tax = 30,000,000 * 5 / 1000 = Rp 150,000."
+      ]
+    },
+    {
+      "id": "ID-UMKM-OVER-CAP-M11",
+      "kind": "boundary",
+      "origin": "historical-regression",
+      "ruleVersion": "id-umkm-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "S2: PP 55/2022"
+      ],
+      "input": {
+        "taxpayerType": "individual",
+        "priorYtd": "0",
+        "m1": "450000000",
+        "m2": "450000000",
+        "m3": "450000000",
+        "m4": "450000000",
+        "m5": "450000000",
+        "m6": "450000000",
+        "m7": "450000000",
+        "m8": "450000000",
+        "m9": "450000000",
+        "m10": "450000000",
+        "m11": "450000000",
+        "m12": "450000000"
+      },
+      "expected": {
+        "totalAnnualGross": "5400000000",
+        "overCapBy": "600000000",
+        "headroomToCap": "-600000000",
+        "capCrossingMonth": "11",
+        "eligible": false,
+        "status": "over",
+        "totalPeriodTax": "24500000"
+      },
+      "derivation": [
+        "M10 cum = 4,500,000,000 <= 4.8B; M11 cum = 4,950,000,000 > 4.8B (capCrossingMonth = 11).",
+        "Total annual gross = 12 * 450M = 5.4B; overCapBy = 600M; headroom = -600M.",
+        "Total period tax = (5,400M - 500M) * 0.5% = 4,900M * 0.005 = Rp 24,500,000."
+      ]
+    },
+    {
+      "id": "ID-UMKM-ZERO-TURNOVER",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-umkm-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "S1: PP 55/2022"
+      ],
+      "input": {
+        "taxpayerType": "individual",
+        "priorYtd": "0",
+        "m1": "0",
+        "m2": "0",
+        "m3": "0",
+        "m4": "0",
+        "m5": "0",
+        "m6": "0",
+        "m7": "0",
+        "m8": "0",
+        "m9": "0",
+        "m10": "0",
+        "m11": "0",
+        "m12": "0"
+      },
+      "expected": {
+        "eligible": true,
+        "totalAnnualGross": "0",
+        "totalAnnualTax": "0",
+        "effectiveRateBps": "0",
+        "remainingFreeQuota": "500000000",
+        "status": "free"
+      },
+      "derivation": [
+        "Zero turnover yields Rp 0 tax, 0 bps effective rate (no div-by-zero), and full Rp 500M quota remaining."
+      ]
+    },
+    {
+      "id": "ID-UMKM-ROUNDING-HALF-UP",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-umkm-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "docs/LAW-SPEC.md Currency & Rounding"
+      ],
+      "input": {
+        "taxpayerType": "individual",
+        "priorYtd": "500000000",
+        "m1": "100",
+        "m2": "0",
+        "m3": "0",
+        "m4": "0",
+        "m5": "0",
+        "m6": "0",
+        "m7": "0",
+        "m8": "0",
+        "m9": "0",
+        "m10": "0",
+        "m11": "0",
+        "m12": "0"
+      },
+      "expected": {
+        "m1_taxable": "100",
+        "m1_tax": "1",
+        "totalPeriodTax": "1",
+        "pphFinalIdr": "1"
+      },
+      "derivation": [
+        "100 * 5 / 1000 = 0.5 IDR -> HALF_UP rounds to 1 IDR."
+      ]
+    },
+    {
+      "id": "ID-UMKM-ENTITY-660M",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-umkm-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "S2: PP 55/2022",
+        "PP 20/2026"
+      ],
+      "input": {
+        "taxpayerType": "entity",
+        "priorYtd": "0",
+        "m1": "55000000",
+        "m2": "55000000",
+        "m3": "55000000",
+        "m4": "55000000",
+        "m5": "55000000",
+        "m6": "55000000",
+        "m7": "55000000",
+        "m8": "55000000",
+        "m9": "55000000",
+        "m10": "55000000",
+        "m11": "55000000",
+        "m12": "55000000"
+      },
+      "expected": {
+        "totalAnnualGross": "660000000",
+        "m1_tax": "275000",
+        "totalPeriodTax": "3300000",
+        "totalAnnualTax": "3300000",
+        "remainingFreeQuota": "0",
+        "effectiveRateBps": "50"
+      },
+      "derivation": [
+        "Eligible entity pays 0.5% from Rp 0: 55,000,000 * 5 / 1000 = 275,000/mo.",
+        "12 * 275,000 = Rp 3,300,000; effective rate = 50 bps (0.50%)."
+      ]
+    },
+    {
+      "id": "ID-UMKM-NEAR-CAP-EXACT",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "id-umkm-2026",
+      "evaluationDate": "2026-06-01",
+      "sourceRefs": [
+        "S2: PP 55/2022"
+      ],
+      "input": {
+        "taxpayerType": "entity",
+        "priorYtd": "4080000000",
+        "m1": "0",
+        "m2": "0",
+        "m3": "0",
+        "m4": "0",
+        "m5": "0",
+        "m6": "0",
+        "m7": "0",
+        "m8": "0",
+        "m9": "0",
+        "m10": "0",
+        "m11": "0",
+        "m12": "0"
+      },
+      "expected": {
+        "totalAnnualGross": "4080000000",
+        "headroomToCap": "720000000",
+        "eligible": true,
+        "status": "near"
+      },
+      "derivation": [
+        "85% of Rp 4,800,000,000 = Rp 4,080,000,000 -> status switches from active to near."
+      ]
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "basis": "ID-UMKM-AMOUNT-001: Whole non-negative IDR monthly turnover up to 1,500,000,000, full-width digits & commas",
+      "digits": 0,
+      "decimal": ".",
+      "signed": false,
+      "empty": null,
+      "zero": 0,
+      "max": "1500000000",
+      "grouped": [
+        "55,000,000",
+        55000000
+      ],
+      "extra": [
+        [
+          "123.45",
+          null
+        ],
+        [
+          "1,23",
+          null
+        ],
+        [
+          "５５００００００",
+          55000000
+        ],
+        [
+          "-500",
+          null
+        ],
+        [
+          "1500000001",
+          null
+        ],
+        [
+          "9007199254740992",
+          null
+        ]
+      ]
+    },
+    "fields": {
+      "m1Field": {
+        "basis": "ID-UMKM-FIELD-001: Invalid m1 turnover retracts totalPeriodTax and recovers cleanly",
+        "field": "m1",
+        "outputId": "totalPeriodTax",
+        "valid": [
+          "55000000",
+          800000
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "100.5",
+            null
+          ],
+          [
+            "1,2,3",
+            null
+          ],
+          [
+            "1500000001",
+            null
+          ],
+          [
+            "0",
+            525000
+          ],
+          [
+            "55,000,000",
+            800000
+          ]
+        ]
+      }
+    },
+    "boundaries": {
+      "opFreeThreshold": {
+        "basis": "ID-UMKM-BOUNDARY-500M: WP OP Rp 500M cumulative tax-free threshold & HALF_UP rounding",
+        "field": "m1",
+        "outputId": "m1_tax",
+        "before": [
+          {
+            "taxpayerType": "individual",
+            "priorYtd": "500000000",
+            "m1": "0",
+            "m2": "0",
+            "m3": "0",
+            "m4": "0",
+            "m5": "0",
+            "m6": "0",
+            "m7": "0",
+            "m8": "0",
+            "m9": "0",
+            "m10": "0",
+            "m11": "0",
+            "m12": "0"
+          },
+          0
+        ],
+        "at": [
+          {
+            "taxpayerType": "individual",
+            "priorYtd": "500000000",
+            "m1": "99",
+            "m2": "0",
+            "m3": "0",
+            "m4": "0",
+            "m5": "0",
+            "m6": "0",
+            "m7": "0",
+            "m8": "0",
+            "m9": "0",
+            "m10": "0",
+            "m11": "0",
+            "m12": "0"
+          },
+          0
+        ],
+        "after": [
+          {
+            "taxpayerType": "individual",
+            "priorYtd": "500000000",
+            "m1": "100",
+            "m2": "0",
+            "m3": "0",
+            "m4": "0",
+            "m5": "0",
+            "m6": "0",
+            "m7": "0",
+            "m8": "0",
+            "m9": "0",
+            "m10": "0",
+            "m11": "0",
+            "m12": "0"
+          },
+          1
+        ]
+      },
+      "opCapEligibility": {
+        "basis": "ID-UMKM-BOUNDARY-4800M: PP 55/2022 Rp 4.8B/yr eligibility ceiling",
+        "field": "priorYtd",
+        "outputId": "eligible",
+        "before": [
+          {
+            "taxpayerType": "individual",
+            "priorYtd": "4799999999",
+            "m1": "0",
+            "m2": "0",
+            "m3": "0",
+            "m4": "0",
+            "m5": "0",
+            "m6": "0",
+            "m7": "0",
+            "m8": "0",
+            "m9": "0",
+            "m10": "0",
+            "m11": "0",
+            "m12": "0"
+          },
+          true
+        ],
+        "at": [
+          {
+            "taxpayerType": "individual",
+            "priorYtd": "4800000000",
+            "m1": "0",
+            "m2": "0",
+            "m3": "0",
+            "m4": "0",
+            "m5": "0",
+            "m6": "0",
+            "m7": "0",
+            "m8": "0",
+            "m9": "0",
+            "m10": "0",
+            "m11": "0",
+            "m12": "0"
+          },
+          true
+        ],
+        "after": [
+          {
+            "taxpayerType": "individual",
+            "priorYtd": "4800000001",
+            "m1": "0",
+            "m2": "0",
+            "m3": "0",
+            "m4": "0",
+            "m5": "0",
+            "m6": "0",
+            "m7": "0",
+            "m8": "0",
+            "m9": "0",
+            "m10": "0",
+            "m11": "0",
+            "m12": "0"
+          },
+          false
+        ]
+      },
+      "nearCapStatus": {
+        "basis": "ID-UMKM-BOUNDARY-NEAR-85PCT: Rp 4.08B near-cap warning threshold",
+        "field": "priorYtd",
+        "outputId": "status",
+        "before": [
+          {
+            "taxpayerType": "entity",
+            "priorYtd": "4079999999",
+            "m1": "0",
+            "m2": "0",
+            "m3": "0",
+            "m4": "0",
+            "m5": "0",
+            "m6": "0",
+            "m7": "0",
+            "m8": "0",
+            "m9": "0",
+            "m10": "0",
+            "m11": "0",
+            "m12": "0"
+          },
+          "active"
+        ],
+        "at": [
+          {
+            "taxpayerType": "entity",
+            "priorYtd": "4080000000",
+            "m1": "0",
+            "m2": "0",
+            "m3": "0",
+            "m4": "0",
+            "m5": "0",
+            "m6": "0",
+            "m7": "0",
+            "m8": "0",
+            "m9": "0",
+            "m10": "0",
+            "m11": "0",
+            "m12": "0"
+          },
+          "near"
+        ],
+        "after": [
+          {
+            "taxpayerType": "entity",
+            "priorYtd": "4800000001",
+            "m1": "0",
+            "m2": "0",
+            "m3": "0",
+            "m4": "0",
+            "m5": "0",
+            "m6": "0",
+            "m7": "0",
+            "m8": "0",
+            "m9": "0",
+            "m10": "0",
+            "m11": "0",
+            "m12": "0"
+          },
+          "over"
+        ]
+      }
+    }
+  }
+}

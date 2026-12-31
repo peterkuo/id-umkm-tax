@@ -58,3 +58,36 @@ node C:\projects\webApp\webapp-kit\tools\stability-smoke.mjs id-umkm-tax
 - **公關佇列**：已透過 `publish-app.mjs id-umkm-tax --sync --queue` 投遞至 `webApps` 待合批收錄。
 
 - 2026-12-27 (v002): 依 R105/R154 補齊 `[hidden] { display: none !important; }` / `#toast:not(:popover-open):not(.show)` 防護，`stability-lint` 0 錯誤與 `stability-smoke` 8/8 通過。
+
+## v003 本機候選
+
+phase6 ID-UMKM-TAX-P1-001 monthlyInput 與 monthlyRange 以合法欄位值對齊，維持原步距 5，原例 600 往左一步及反向、上下界與恢復。
+
+## A 軌 `calculator-kit` 同位取代紀錄（v003，2027-01-01）
+
+- **母版架構**：已由 `calculator-kit` v1.1.0 單引擎同位取代舊版手寫 `calc.js`（零重複公式）。
+  - 描述檔：`tools/calculator-kit/descriptor.json`（270 節點、101 輸出、平衡前綴和 DAG 深度 ≤ 18、BigInt 精確整數 `HALF_UP`、`LAW_META` 鎖定 `2026-01-01`～`2026-12-31` 與 `reviewDue: 2027-01-01`）。
+  - 獨立 Oracle：`tools/oracles/index.json`（13 組獨立手算案例，完整涵蓋 `docs/LAW-SPEC.md` 5 組基準、PP 55/2022 第 60 條跨月免稅、期初 YTD 接續、Rp 4.8B 上限與 85% 警戒、零營業額無除零、HALF_UP 進位）。
+  - 編譯產物：`calc-kit.js`、`calc-descriptor.js`、`tools/calculator-kit/calculator-kit.lock.json`、`tools/calculator-kit/runtime/*`、`tools/batch-profile.json`、`tools/batch-probes.mjs`（已納入 `index.html`、`sw.js`、`offline.html`）。
+  - 轉接層：`calc.js`（保留 `UMKM_RATE`、`OP_FREE_THRESHOLD`、`UMKM_ANNUAL_CAP`、`NEAR_CAP_RATIO`、`DEFAULT_MONTHLY_OMZET`、`normalizeConfig`、`applyUniformMonthly`、`setSingleMonth`、`computeUmkmTax` 全相容 API，新增 `LAW_META`、`STORAGE_KEYS`、`evaluateDescriptor`、`isValidStateV2`、`transformV1ToV2`、`projectV2ToV1`）。
+- **Parity Matrix 摘要（零功能閹割）**：
+  - `taxpayerType`（WP OP / Eligible entity）：`improved`（保留 0.5% 計算與 `#btnOp`/`#btnEntity`，並依 **PP 20/2026（2026-04-22 生效）**修正文案與說明：WP OP 與 PT Perorangan 取消年限、Koperasi 最長 4 年、2026-04-22 起新設一般 CV/Firma/PT/BUMDes 不再適用 0.5%、既設者僅於過渡期內適用、自由業含創作者排除、家庭／經濟單位營收合併計算）。
+  - `baseMonthly` + `syncAmountRange`（phase6 P1-001 修正）：`preserved`（實機驗 600 → 595 → 600 無跳格）。
+  - `priorYtd`、12 個月 SVG 柱線圖點擊／單月編輯、Copy Summary、Reset + Undo Toast、R100/R127 `#language` 收進「？」頂端、R110 `#moreApps` + `#feedback` 置於「？」底部、R053 `#share` 置於「？」頂端、`data-region="ID"`、`id`+`en` 語系回退：`preserved`。
+  - 視覺微調：`improved`（桌機 `>= 960px` 升級雙欄佈局、`scrollHeight` 由 1,318px 收斂至 831px；SVG 閾值標籤補奶油色描邊防柱體干擾；手機 `<header>` 維持 44px 單行）。
+  - 儲存遷移：`preserved` + `improved`（保留 `id-umkm-tax.state.v1` 無損讀寫與鏡像，自動非破壞性遷移至 `id-umkm-tax.state.v2`；遇損毀或未來 `schemaVersion > 2` 之 `v2` 鍵則唯讀保護不覆寫）。
+- **R274 法規狀態註記**：
+  - `node tools/check-law-spec.mjs id-umkm-tax --require-r0-verified`：PASS（`R0-VERIFIED`）。
+  - `node tools/law-evidence.mjs --app id-umkm-tax` 仍標註 `tax-ID-law` `mismatch`（原因為舊版 `locales.js` / `index.html` 統列 CV/PT 未標註 PP 20/2026 排除條款）；本版已修正 UI 文案與 `LAW_META.exclusions` 並保留 `reviewDue: 2027-01-01` 不擅自順延，待共用庫／獨立 R0 審核覆核 `tax-ID-law` 證據狀態及評估是否新增「2026-04-22 後新設一般 CV/PT」獨立排除開關。
+- **驗收結果**：
+  - 三方對拍（舊版 `HEAD:calc.js` × 新引擎 × 獨立 Oracle）：2,200 組雙引擎 100% 一致（0 退步 / 0 未決差異）、13/13 Oracle 通過、11,000 項不變量全綠、4/4 變形測試通過、M01–M13 突變全攔截（M14 屬反推專屬檢測，本案無反推器）、雙向升版→修改→回退→再升版演練通過、`corrupt-v2` 與 `future-schema-v2` 唯讀保護通過。
+  - `node tools/prepare-preview.mjs`：`Preview v003`（`offline.html` 已重建）。
+  - `node --test tools/verify.mjs`：20/20 PASS。
+  - `node tools/verify-calc-app.mjs id-umkm-tax --require-law-spec --smoke`：PASS（`oracleCount: 13`, `r230Checks: 5`, `stability-lint --strict`: `0 error(s), 0 warn(s), 1 info`, `stability-smoke`: `8/8 gates`）。
+  - `check-browser-policy.mjs`：PASS（純 Chrome 無頭 CDP 截圖，零 Edge）。
+  - 雙端截圖自評（評審團 2.1）：**94 / 100（0 P0 / 0 P1）**——桌機 `1280×800` 雙欄（`headerHeight: 44px`, `overflowX: false`, `tabular-nums`）、手機 `390×844`（`headerHeight: 44px`, `tinyUnder44: []`, `overflowX: false`）、EN `Rp 800,000` / ID `Rp 800.000`、over-cap `Rp 24.500.000`、`file://offline.html` 皆零錯誤；R203 最短路徑成立。
+- **發布與佇列狀態**：待執行 `git commit & push` 與 `publish-app.mjs id-umkm-tax --sync --queue`（交由發布後結果覆核）。
+
+## 本機交接
+
+phase9 T4 v003 本機靜態增量。0 錯誤、9 警告 → 0 錯誤、2 警告（已由本次 `calculator-kit` 同位取代補齊 `LAW_META`、起訖區間、`reviewDue` 與官方依據，達成 `stability-lint --strict` 0 error / 0 warn）。

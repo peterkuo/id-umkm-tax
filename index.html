@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html data-region="ID" lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -17,6 +17,8 @@
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
   <script defer src="./calc.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
@@ -39,7 +41,6 @@
         </span>
       </div>
       <div class="top-actions">
-        <select id="language" aria-label="Language"></select>
         <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
       </div>
     </header>
@@ -68,15 +69,15 @@
 
     <section class="card controls-card">
       <div class="field">
-        <span class="label" data-text="taxpayerLabel">Taxpayer status (PP 55/2022)</span>
+        <span class="label" data-text="taxpayerLabel">Taxpayer status (PP 55/2022 · PP 20/2026)</span>
         <div class="mode-row" role="group">
           <button id="btnOp" type="button" class="mode-btn" data-taxpayer="op" aria-pressed="true">
             <strong data-text="typeOp">Individual (WP OP)</strong>
             <small data-text="typeOpSub">Rp 500M/yr tax-free</small>
           </button>
           <button id="btnEntity" type="button" class="mode-btn" data-taxpayer="entity" aria-pressed="false">
-            <strong data-text="typeEntity">Entity (CV / PT)</strong>
-            <small data-text="typeEntitySub">0.5% from Rp 0</small>
+            <strong data-text="typeEntity">Eligible entity</strong>
+            <small data-text="typeEntitySub">PT Perorangan / Koperasi / pre-Apr 2026*</small>
           </button>
         </div>
       </div>
@@ -172,11 +173,12 @@
       <h2 id="guide" data-text="help">Help &amp; Rules</h2>
       <button id="close" aria-label="Close">×</button>
     </form>
+    <select id="language" aria-label="Language"></select>
 
     <button id="share" type="button" data-text="share">Share</button>
 
     <section class="help-section">
-      <h3 data-text="taxRuleHeading">2025–2026 Official Rule Constants (PP 55/2022)</h3>
+      <h3 data-text="taxRuleHeading">2026 Official Rule Constants (PP 55/2022 &amp; PP 20/2026)</h3>
       <p data-text="taxRuleNote"></p>
     </section>
 

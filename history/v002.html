@@ -1,0 +1,1713 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src data: blob:; base-uri 'none'; form-action 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="ID UMKM 0.5% Final Tax — offline PP 55/2022 PPh Final 0.5% &amp; Rp 500M individual tax-free threshold tracker up to the Rp 4.8B/yr cap (Indonesia).">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ID UMKM 0.5% Final Tax">
+  <meta property="og:description" content="Track Indonesia PP 55/2022 UMKM 0.5% final tax, the Rp 500M individual tax-free threshold, and the Rp 4.8B annual turnover cap offline.">
+  <title>ID UMKM 0.5% Final Tax</title>
+  <meta name="robots" content="noindex">
+  <style>
+:root {
+  --bg: #f5f3ec;
+  --surface: #fffef9;
+  --ink: #252f28;
+  --muted: #5b665e;
+  --accent: #2f5746;
+  --accent-soft: #e6eee9;
+  --warn: #9a5b13;
+  --warn-soft: #fbf2e1;
+  --danger: #a63429;
+  --danger-soft: #faeae8;
+  --line: #e2e0d5;
+  --soft: #ebe8dd;
+  --radius: 14px;
+  --tap-min: 44px;
+  font: 100%/1.45 system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+* { box-sizing: border-box }
+
+[hidden] { display: none !important; }
+/* Keep the backdrop full-bleed and the header below the upper blur. */
+:root { --top-gap: 40px }
+@supports (height: 1svh) {
+  :root { --top-gap: clamp(40px, 6svh, 72px) }
+}
+@media (max-height: 500px) {
+  :root { --top-gap: 28px }
+}
+
+body {
+  margin: 0;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap)) max(14px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  justify-items: center;
+}
+
+main {
+  width: min(100%, 48rem);
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.title-row strong {
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.region-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--soft);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+
+.ver-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  font-size: 0.82rem;
+  color: var(--muted);
+  user-select: text;
+}
+
+.beta-tag { color: var(--muted); font-weight: 500 }
+.byline { color: var(--muted); opacity: 0.85 }
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+button, select, input[type="number"], #offline {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  font: inherit;
+  border: 0;
+  border-radius: 11px;
+  background: var(--soft);
+  color: inherit;
+  padding: 8px 10px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+#language {
+  min-width: max(7.4rem, 112px);
+  max-width: none;
+  white-space: nowrap;
+  font-size: 0.94rem;
+}
+
+button:active { filter: brightness(0.92) }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.hero-card { gap: 10px }
+
+.hero-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.status-pill {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.status-pill[data-status="active"] { background: var(--warn-soft); color: var(--warn) }
+.status-pill[data-status="near"] { background: var(--warn-soft); color: var(--warn) }
+.status-pill[data-status="over"] { background: var(--danger-soft); color: var(--danger) }
+
+.hero-metric {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+#annualTaxValue {
+  font-size: clamp(2rem, 6.5vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.sub-metric {
+  font-size: 0.94rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.meter-wrap {
+  padding-top: 2px;
+}
+
+.meter-track {
+  position: relative;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--soft);
+  overflow: hidden;
+}
+
+.meter-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width .16s ease, background-color .16s ease;
+}
+
+.meter-fill[data-status="active"],
+.meter-fill[data-status="near"] { background: #c5842a }
+.meter-fill[data-status="over"] { background: var(--danger) }
+
+.meter-mark {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 10.42%;
+  width: 2px;
+  background: var(--ink);
+  opacity: 0.45;
+}
+
+.hero-foot {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  font-size: 0.92rem;
+  flex-wrap: wrap;
+}
+
+.num { font-variant-numeric: tabular-nums }
+.muted { color: var(--muted); font-size: 0.84rem }
+.accent-text { color: var(--accent) }
+
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mode-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.mode-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  padding: 9px 12px;
+  min-height: 52px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  text-align: start;
+}
+
+.mode-btn strong { font-size: 0.9rem; line-height: 1.25 }
+.mode-btn small { font-size: 0.74rem; color: var(--muted); line-height: 1.2 }
+
+.mode-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.mode-btn[aria-pressed="true"] small { color: #e6eee9 }
+
+.num-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.stepper {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.stepper button {
+  min-width: 48px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: var(--soft);
+}
+
+.stepper input[type="number"] {
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  cursor: text;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+  min-height: 36px;
+}
+
+.chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.chart-title {
+  margin: 0;
+  font-size: 0.96rem;
+  font-weight: 700;
+}
+
+.legend {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.swatch-free { background: #2f5746 }
+.swatch-taxed { background: #d9a441 }
+.swatch-over { background: #a63429 }
+
+.svg-wrap {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+#trackerSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.inspect-bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.month-edit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.month-edit-row .stepper {
+  width: min(100%, 15rem);
+}
+
+.breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.bd-cell {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: grid;
+  gap: 2px;
+}
+
+.bd-cell span {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.bd-cell strong {
+  font-size: 0.9rem;
+}
+
+.crossing-hint {
+  margin: 0;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: 0.84rem;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.crossing-hint[data-tone="over"] {
+  background: var(--danger-soft);
+  border-color: #ebc5c1;
+  color: var(--danger);
+}
+
+.action-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.btn-secondary {
+  flex: 1 1 12rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-weight: 600;
+  background: var(--soft);
+  border: 1px solid var(--line);
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  padding: 8px 14px;
+}
+
+.btn-ico {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.disclaimer {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+@media (max-width: 600px) {
+  .mode-row { grid-template-columns: 1fr }
+  .num-grid { grid-template-columns: 1fr }
+  .breakdown-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .month-edit-row .stepper { width: 100% }
+}
+
+/* Help dialog & template update/history/footer rules */
+dialog {
+  color: inherit;
+  width: min(92vw, 30rem);
+  max-height: 86dvh;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--surface);
+  padding: 20px;
+}
+dialog::backdrop { background: #262d294d }
+dialog form { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+h2 { margin: 0 }
+h3 { margin: 1rem 0 .25rem; font-size: 1rem }
+p { margin-top: .25rem }
+
+#share {
+  display: block;
+  width: 100%;
+  margin-top: 0.75rem;
+  background: var(--soft);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.help-section {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+#offline { display: block; margin-top: 1rem; text-align: center; text-decoration: none }
+footer { border-top: 1px solid #d3d3c9; margin-top: 1.5rem; padding-top: 1rem; font-size: .92rem }
+.footer-links { display: flex; flex-direction: column; align-items: flex-start; gap: .25rem }
+.footer-links a { min-height: 44px; display: inline-flex; align-items: center }
+footer a, summary { color: var(--accent); cursor: pointer }
+pre { white-space: pre-wrap; overflow-wrap: anywhere }
+
+#update[hidden] { display: none }
+#update { max-width: 100%; padding: 8px 12px; border-radius: 10px; background: var(--soft); overflow-wrap: anywhere; margin-top: 12px }
+#update:disabled { opacity: .6 }
+#updateStatus:not(:empty) { display: block; margin-block: 6px; font-size: .94rem }
+#offline { overflow-wrap: anywhere }
+
+#versions { margin-block: 1rem; border-block: 1px solid var(--line, #d3d3c9); overflow-wrap: anywhere }
+#versions summary { display: list-item; margin: 0; padding-block: 12px; min-height: 46px; font-weight: 600; cursor: pointer }
+#versions[open] { padding-bottom: 10px }
+#versions p { margin: 6px 0 12px; font-size: .94rem; line-height: 1.5 }
+.current-version { font-weight: 600 }
+#pastVersions { list-style: none; padding: 0; margin: 0 }
+#pastVersions li { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line, #d3d3c9); flex-wrap: wrap }
+#pastVersions div { flex: 1 0 6rem; font-weight: 600; font-variant-numeric: tabular-nums }
+#pastVersions time { display: block; font-weight: 400; font-size: .85rem; color: var(--muted) }
+#pastVersions a, #allVersions { display: flex; align-items: center; justify-content: center; font: inherit; color: inherit; background: var(--soft); text-decoration: none; padding: 8px 12px; border-radius: 12px; min-width: 48px; min-height: 44px; text-align: center; touch-action: manipulation }
+#pastVersions span { display: flex; flex-wrap: wrap; gap: 6px; flex: 2 0 max-content; max-width: 100% }
+#pastVersions a { flex: 1 0 auto; min-width: 4rem; max-width: 100%; overflow-wrap: break-word }
+#allVersions { width: 100%; margin-top: 4px; cursor: pointer }
+#versions [hidden] { display: none }
+#versions :focus-visible { outline: 2px solid currentColor; outline-offset: -2px }
+#pastVersions a:active { opacity: .72 }
+
+#toast {
+  position: fixed;
+  inset: auto auto calc(env(safe-area-inset-bottom, 0px) + 18px) 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: .92rem;
+  max-width: min(92vw, 26rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  box-shadow: 0 6px 20px #0003;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .18s ease;
+}
+#toast:not(:popover-open):not(.show) { display: none; }
+#toast:popover-open, #toast.show { opacity: 1 }
+#toast.has-action { pointer-events: auto }
+#undoBtn[hidden] { display: none }
+#undoBtn {
+  min-width: auto;
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <strong id="appTitle">ID UMKM 0.5% Final Tax</strong>
+          <span class="region-badge" data-text="regionBadge">ID Only</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <section class="card hero-card" aria-live="polite">
+      <div class="hero-head">
+        <span id="heroLabel" class="label" data-text="heroLabel">Projected annual PPh Final (0.5%)</span>
+        <span id="statusPill" class="status-pill" data-status="active">Active 0.5% tax</span>
+      </div>
+      <div class="hero-metric">
+        <output id="annualTaxValue" dir="ltr">Rp 0</output>
+        <span id="monthMeta" class="sub-metric num" dir="ltr"></span>
+      </div>
+      <div id="effectiveMeta" class="muted num"></div>
+      <div class="meter-wrap" aria-hidden="true">
+        <div class="meter-track">
+          <div id="meterFill" class="meter-fill"></div>
+          <div id="meterFreeMark" class="meter-mark"></div>
+        </div>
+      </div>
+      <div class="hero-foot">
+        <span id="thresholdLabel" class="muted" data-text="capHeadroomLabel">Headroom to Rp 4.8B cap</span>
+        <strong id="thresholdValue" class="num" dir="ltr">Rp 0</strong>
+      </div>
+    </section>
+
+    <section class="card controls-card">
+      <div class="field">
+        <span class="label" data-text="taxpayerLabel">Taxpayer status (PP 55/2022)</span>
+        <div class="mode-row" role="group">
+          <button id="btnOp" type="button" class="mode-btn" data-taxpayer="op" aria-pressed="true">
+            <strong data-text="typeOp">Individual (WP OP)</strong>
+            <small data-text="typeOpSub">Rp 500M/yr tax-free</small>
+          </button>
+          <button id="btnEntity" type="button" class="mode-btn" data-taxpayer="entity" aria-pressed="false">
+            <strong data-text="typeEntity">Entity (CV / PT)</strong>
+            <small data-text="typeEntitySub">0.5% from Rp 0</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="num-grid">
+        <div class="field">
+          <label for="monthlyInput" class="label" data-text="monthlyLabel">Monthly turnover (Rp million)</label>
+          <div class="stepper">
+            <button id="monthlyDown" type="button" aria-label="-5">−5</button>
+            <input id="monthlyInput" type="number" inputmode="decimal" min="0" max="1500" step="1" value="55">
+            <button id="monthlyUp" type="button" aria-label="+5">+5</button>
+          </div>
+          <input id="monthlyRange" type="range" min="0" max="450" step="5" value="55" aria-label="Monthly turnover slider">
+          <small class="muted" data-text="monthlyNote">Applies evenly to all 12 months</small>
+        </div>
+
+        <div class="field">
+          <label for="priorInput" class="label" data-text="priorLabel">Prior YTD turnover (Rp million)</label>
+          <div class="stepper">
+            <button id="priorDown" type="button" aria-label="-50">−50</button>
+            <input id="priorInput" type="number" inputmode="decimal" min="0" max="10000" step="10" value="0">
+            <button id="priorUp" type="button" aria-label="+50">+50</button>
+          </div>
+          <input id="priorRange" type="range" min="0" max="4800" step="10" value="0" aria-label="Prior YTD turnover slider">
+          <small id="priorEquiv" class="muted num"></small>
+        </div>
+      </div>
+    </section>
+
+    <section class="card chart-card">
+      <div class="chart-head">
+        <h2 class="chart-title" data-text="chartTitle">12-Month Turnover &amp; 0.5% Tax Tracker</h2>
+        <div class="legend" dir="ltr">
+          <span class="leg-item"><i class="swatch swatch-free"></i><span data-text="legendFree">Tax-free</span></span>
+          <span class="leg-item"><i class="swatch swatch-taxed"></i><span data-text="legendTaxed">0.5% taxed</span></span>
+          <span class="leg-item"><i class="swatch swatch-over"></i><span data-text="legendOver">&gt; Rp 4.8B cap</span></span>
+        </div>
+      </div>
+
+      <div class="svg-wrap">
+        <svg id="trackerSvg" viewBox="0 0 640 236" role="img" aria-label="12-month cumulative turnover and PPh Final tax chart"></svg>
+      </div>
+
+      <div class="inspect-bar">
+        <label for="inspectMonth" class="label" data-text="inspectLabel">Inspect &amp; edit month</label>
+        <strong id="inspectMonthLabel" class="num">Oct (M10)</strong>
+      </div>
+      <input id="inspectMonth" type="range" min="1" max="12" step="1" value="10">
+
+      <div class="month-edit-row">
+        <label for="monthOmzetInput" class="label" data-text="monthEditLabel">Selected month turnover (Rp million)</label>
+        <div class="stepper">
+          <button id="monthDown" type="button" aria-label="-5">−5</button>
+          <input id="monthOmzetInput" type="number" inputmode="decimal" min="0" max="1500" step="1" value="55">
+          <button id="monthUp" type="button" aria-label="+5">+5</button>
+        </div>
+      </div>
+
+      <div class="breakdown-grid">
+        <div class="bd-cell">
+          <span data-text="bdMonthGross">Month turnover</span>
+          <strong id="bdMonthGross" class="num" dir="ltr">Rp 0</strong>
+        </div>
+        <div class="bd-cell">
+          <span data-text="bdCumYtd">Cumulative YTD</span>
+          <strong id="bdCumYtd" class="num" dir="ltr">Rp 0</strong>
+        </div>
+        <div class="bd-cell">
+          <span data-text="bdTaxable">Taxable base</span>
+          <strong id="bdTaxable" class="num" dir="ltr">Rp 0</strong>
+        </div>
+        <div class="bd-cell">
+          <span data-text="bdMonthTax">Month PPh 0.5%</span>
+          <strong id="bdMonthTax" class="num accent-text" dir="ltr">Rp 0</strong>
+        </div>
+      </div>
+
+      <p id="crossingHint" class="crossing-hint"></p>
+
+      <div class="action-row">
+        <button id="copySummary" type="button" class="btn-secondary">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span data-text="copySummary">Copy summary</span>
+        </button>
+        <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Reset</button>
+      </div>
+      <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+    </section>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help &amp; Rules</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <button id="share" type="button" data-text="share">Share</button>
+
+    <section class="help-section">
+      <h3 data-text="taxRuleHeading">2025–2026 Official Rule Constants (PP 55/2022)</h3>
+      <p data-text="taxRuleNote"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="regionHeading">Applicable Country &amp; Disclaimer</h3>
+      <p data-text="regionNotice"></p>
+    </section>
+
+    <p data-text="fixedVersion"></p>
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=id-umkm-tax&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 TaiOne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undo">Undo</button>
+  </div>
+<script>
+const RELEASE = 'v002';
+</script>
+<script>
+'use strict';
+
+// (A)-class Indonesia-specific app: UI supports Indonesian (id) + English (en).
+// Unsupported primary browser languages fall back to English per webapp-kit/languages.md.
+const messages = {
+  "en": {
+    "name": "English",
+    "appTitle": "ID UMKM 0.5% Final Tax",
+    "regionBadge": "ID Only",
+    "language": "Language",
+    "auto": "Automatic",
+    "help": "Help & Rules",
+    "close": "Close",
+    "heroLabel": "Projected annual PPh Final (0.5%)",
+    "heroLabelWithPrior": "Remaining 12-mo PPh Final (0.5%)",
+    "effectiveMeta": "Eff. rate {rate}% · Annual gross {gross}",
+    "monthMeta": "{m} tax: {tax}",
+    "freeQuotaLabel": "Remaining Rp 500M tax-free quota",
+    "capHeadroomLabel": "Headroom to Rp 4.8B cap",
+    "overCapByLabel": "Over Rp 4.8B annual cap by",
+    "statusFree": "Tax-free (≤ Rp 500M)",
+    "statusActive": "Active 0.5% tax",
+    "statusNear": "Near Rp 4.8B cap",
+    "statusOver": "Over Rp 4.8B cap",
+    "taxpayerLabel": "Taxpayer status (PP 55/2022)",
+    "typeOp": "Individual (WP OP)",
+    "typeOpSub": "Rp 500M/yr tax-free",
+    "typeEntity": "Entity (CV / PT)",
+    "typeEntitySub": "0.5% from Rp 0",
+    "monthlyLabel": "Monthly turnover (Rp million)",
+    "monthlyNote": "Applies evenly to all 12 months",
+    "priorLabel": "Prior YTD turnover (Rp million)",
+    "priorNote": "Carry-in before month 1 (= Rp {idr})",
+    "chartTitle": "12-Month Turnover & 0.5% Tax Tracker",
+    "legendFree": "Tax-free",
+    "legendTaxed": "0.5% taxed",
+    "legendOver": "> Rp 4.8B cap",
+    "inspectLabel": "Inspect & edit month",
+    "monthEditLabel": "Selected month turnover (Rp million)",
+    "bdMonthGross": "Month turnover",
+    "bdCumYtd": "Cumulative YTD",
+    "bdTaxable": "Taxable base",
+    "bdMonthTax": "Month PPh 0.5%",
+    "crossingHintFree": "Rp 500M tax-free threshold crossed in {m}.",
+    "crossingHintNone": "Full period stays within Rp 500M tax-free quota.",
+    "crossingHintEntity": "Entities have no Rp 500M tax-free quota (0.5% from Rp 0).",
+    "crossingHintOver": "Warning: Cumulative turnover exceeds Rp 4.8B in {m} — normal PPh regime applies next fiscal year & PKP VAT rules may apply.",
+    "copySummary": "Copy summary",
+    "reset": "Reset",
+    "copied": "Summary copied to clipboard.",
+    "copyFallback": "Copy failed. Please select and copy from screen.",
+    "resetDone": "Inputs reset.",
+    "undo": "Undo",
+    "disclaimerShort": "Local estimation reference only (Indonesia PP 55/2022 & UU HPP 2025–2026 constants). Not official legal, tax, or financial advice.",
+    "taxRuleHeading": "2025–2026 Official Rule Constants (PP 55/2022)",
+    "taxRuleNote": "Rate: 0.5% PPh Final UMKM on monthly gross turnover up to Rp 4.8 billion/year. Under UU HPP & PP 55/2022 Art. 60, Individual Taxpayers (WP Orang Pribadi) enjoy Rp 500 million/year tax-free cumulative turnover; only the excess above Rp 500M is taxed at 0.5%. Entities (CV, Firma, Koperasi, PT, PT Perorangan) pay 0.5% from Rp 0. Time limits also apply (7 yrs WP OP, 4 yrs CV/PT Perorangan, 3 yrs PT). Exceeding Rp 4.8B ends 0.5% eligibility next year and triggers PKP VAT obligation.",
+    "regionHeading": "Applicable Country & Disclaimer",
+    "regionNotice": "Built strictly for Indonesia (ID) MSME / UMKM final income tax under PP 55/2022 & UU HPP. For local estimation reference only — not official tax, legal, or financial advice. Verify e-Billing codes and eligibility with DJP / your tax consultant.",
+    "share": "Share",
+    "shareCopied": "Link copied.",
+    "shareFailed": "Unable to share or copy the link.",
+    "pastTitle": "Version history",
+    "pastCurrent": "Current version",
+    "pastHint": "Open a fixed version in a new tab with separate settings, or download its HTML file. Your current app stays unchanged.",
+    "openPast": "Open",
+    "savePast": "Download",
+    "pastAll": "Show all versions",
+    "pastLoading": "Loading…",
+    "pastEmpty": "No earlier versions available.",
+    "pastUnavailable": "Connect to the internet and reopen version history to retry.",
+    "installApple": "In Safari, tap Share → Add to Home Screen → Add.",
+    "installAndroid": "In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.",
+    "download": "Download offline HTML",
+    "browserUpdates": "Your browser checks for updates when you open this page.",
+    "updates": "To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.",
+    "downloadHelp": "Save the current version as an offline HTML file. This does not update the installed app. Download again for a newer version.",
+    "fixedVersion": "The HTML file never updates itself, even online. Download it again for a newer version.",
+    "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    "moreApps": "More apps by TaiOne ↗",
+    "moreAppsAria": "More apps by TaiOne (opens in a new tab)",
+    "feedback": "Report issue / suggestion / wish",
+    "checkUpdate": "Check for updates and install",
+    "checking": "Checking…",
+    "latest": "Already up to date.",
+    "updated": "Update saved. It will apply next time you open the app.",
+    "updateFailed": "Update failed. Try again when online.",
+    "summaryTemplate": "ID UMKM 0.5% Final Tax ({type})\nAnnual gross: {gross} · Est. PPh Final: {tax} ({rate}%)\n{monthLabel} turnover: {mGross} · Month tax: {mTax}\nHeadroom to Rp 4.8B cap: {cap}"
+  },
+  "id": {
+    "name": "Bahasa Indonesia",
+    "appTitle": "Pajak Final UMKM 0,5%",
+    "regionBadge": "Khusus ID",
+    "language": "Bahasa",
+    "auto": "Otomatis",
+    "help": "Bantuan & Aturan",
+    "close": "Tutup",
+    "heroLabel": "Estimasi PPh Final tahunan (0,5%)",
+    "heroLabelWithPrior": "Estimasi PPh Final 12 bln ke depan (0,5%)",
+    "effectiveMeta": "Tarif efektif {rate}% · Total omzet {gross}",
+    "monthMeta": "Pajak {m}: {tax}",
+    "freeQuotaLabel": "Sisa kuota bebas pajak Rp 500 jt",
+    "capHeadroomLabel": "Sisa batas omzet Rp 4,8 M",
+    "overCapByLabel": "Melebihi batas Rp 4,8 M sebesar",
+    "statusFree": "Bebas pajak (≤ Rp 500 jt)",
+    "statusActive": "Kena PPh Final 0,5%",
+    "statusNear": "Mendekati batas Rp 4,8 M",
+    "statusOver": "Melebihi batas Rp 4,8 M",
+    "taxpayerLabel": "Status Wajib Pajak (PP 55/2022)",
+    "typeOp": "Orang Pribadi (WP OP)",
+    "typeOpSub": "Bebas pajak s.d. Rp 500 jt/thn",
+    "typeEntity": "Badan (CV / PT)",
+    "typeEntitySub": "0,5% mulai dari Rp 0",
+    "monthlyLabel": "Omzet per bulan (Rp juta)",
+    "monthlyNote": "Diterapkan merata ke 12 bulan",
+    "priorLabel": "Omzet s.d. bulan lalu (Rp juta)",
+    "priorNote": "Akumulasi awal (= Rp {idr})",
+    "chartTitle": "Pelacak Omzet & Pajak 0,5% (12 Bulan)",
+    "legendFree": "Bebas pajak",
+    "legendTaxed": "Kena 0,5%",
+    "legendOver": "> Rp 4,8 M",
+    "inspectLabel": "Pilih & ubah bulan",
+    "monthEditLabel": "Omzet bulan terpilih (Rp juta)",
+    "bdMonthGross": "Omzet bulan ini",
+    "bdCumYtd": "Omzet kumulatif",
+    "bdTaxable": "Dasar kena pajak",
+    "bdMonthTax": "PPh 0,5% bulan ini",
+    "crossingHintFree": "Batas bebas pajak Rp 500 juta terlewati pada {m}.",
+    "crossingHintNone": "Total omzet masih di bawah batas bebas pajak Rp 500 juta.",
+    "crossingHintEntity": "Wajib Pajak Badan tidak mendapat batas bebas Rp 500 juta (0,5% dari Rp 0).",
+    "crossingHintOver": "Peringatan: Omzet kumulatif melewati Rp 4,8 miliar pada {m} — tahun pajak berikutnya wajib pembukuan normal & berpotensi wajib PKP.",
+    "copySummary": "Salin ringkasan",
+    "reset": "Reset",
+    "copied": "Ringkasan disalin ke papan klip.",
+    "copyFallback": "Gagal menyalin. Silakan pilih dan salin angka di layar.",
+    "resetDone": "Input dikembalikan ke awal.",
+    "undo": "Urungkan",
+    "disclaimerShort": "Hanya estimasi lokal (konstanta PP 55/2022 & UU HPP 2025–2026 Indonesia). Bukan nasihat hukum, pajak, atau keuangan resmi.",
+    "taxRuleHeading": "Konstanta Aturan Resmi 2025–2026 (PP 55/2022)",
+    "taxRuleNote": "Tarif: PPh Final UMKM 0,5% atas omzet bruto bulanan hingga batas Rp 4,8 miliar/tahun. Sesuai UU HPP & Pasal 60 PP 55/2022, Wajib Pajak Orang Pribadi (WP OP) mendapat omzet tidak kena pajak Rp 500 juta/tahun secara kumulatif; hanya selisih di atas Rp 500 juta yang dikenai 0,5%. WP Badan (CV, Firma, Koperasi, PT, PT Perorangan) dikenai 0,5% sejak Rp 0. Batas jangka waktu tetap berlaku (7 thn WP OP, 4 thn CV/PT Perorangan, 3 thn PT). Melebihi Rp 4,8 M mengakhiri tarif 0,5% tahun depan & memicu kewajiban PKP.",
+    "regionHeading": "Wilayah Berlaku & Sanggahan",
+    "regionNotice": "Dirancang khusus untuk pajak UMKM Indonesia (ID) sesuai PP 55/2022 & UU HPP. Hanya untuk simulasi dan estimasi di perangkat Anda — bukan nasihat pajak, hukum, atau keuangan resmi. Pastikan kode e-Billing dan kewajiban pajak Anda ke DJP atau konsultan pajak.",
+    "share": "Bagikan",
+    "shareCopied": "Tautan disalin.",
+    "shareFailed": "Tidak dapat membagikan atau menyalin tautan.",
+    "pastTitle": "Riwayat versi",
+    "pastCurrent": "Versi saat ini",
+    "pastHint": "Buka versi tetap di tab baru dengan pengaturan terpisah atau unduh file HTML. Versi saat ini tidak berubah.",
+    "openPast": "Buka",
+    "savePast": "Unduh",
+    "pastAll": "Tampilkan semua versi",
+    "pastLoading": "Memuat…",
+    "pastEmpty": "Belum ada versi sebelumnya.",
+    "pastUnavailable": "Periksa koneksi internet dan buka kembali riwayat versi.",
+    "installApple": "Di Safari, ketuk Bagikan → Tambah ke Layar Utama → Tambah.",
+    "installAndroid": "Di Chrome, buka menu ⋮, pilih Instal atau Tambahkan ke layar utama, lalu ikuti petunjuknya.",
+    "download": "Unduh HTML untuk penggunaan offline",
+    "browserUpdates": "Browser memeriksa pembaruan setiap kali dibuka.",
+    "updates": "Untuk memperbarui aplikasi terinstal, pilih “Periksa dan instal pembaruan”. Versi baru berlaku saat aplikasi dibuka kembali.",
+    "downloadHelp": "Simpan versi saat ini sebagai HTML luring. Unduhan tidak memperbarui aplikasi terinstal. Unduh kembali setelah memperbarui aplikasi.",
+    "fixedVersion": "File HTML tidak diperbarui otomatis meskipun terhubung ke internet. Unduh lagi untuk mendapatkan versi yang lebih baru.",
+    "author": "TaiOne terdengar seperti Taiwan. Jika Anda menyukai alat-alat kecil ini, semoga Anda juga makin menyukai Taiwan.",
+    "moreApps": "Aplikasi TaiOne lainnya ↗",
+    "moreAppsAria": "Aplikasi TaiOne lainnya (terbuka di tab baru)",
+    "feedback": "Laporkan masalah / saran / ide aplikasi",
+    "checkUpdate": "Periksa dan instal pembaruan",
+    "checking": "Memeriksa…",
+    "latest": "Versi sudah terbaru.",
+    "updated": "Pembaruan akan diterapkan saat aplikasi dibuka kembali.",
+    "updateFailed": "Pembaruan gagal. Periksa koneksi dan coba lagi.",
+    "summaryTemplate": "Pajak Final UMKM 0,5% ({type})\nTotal omzet: {gross} · Estimasi PPh Final: {tax} ({rate}%)\nOmzet {monthLabel}: {mGross} · Pajak bulan ini: {mTax}\nSisa batas Rp 4,8 M: {cap}"
+  }
+};
+
+function matchLanguage(tag) {
+  if (!tag) return;
+  const [base] = String(tag).toLowerCase().replaceAll('_', '-').split('-');
+  if (Object.hasOwn(messages, base)) return base;
+}
+
+function detectLanguage(preferences, language) {
+  const primary = preferences?.[0] || language;
+  return matchLanguage(primary) || 'en';
+}
+
+if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage };
+</script>
+<script>
+'use strict';
+
+// Indonesia PP 55/2022 & UU HPP UMKM 0.5% Final Income Tax Engine
+const UMKM_RATE = 0.005;
+const OP_FREE_THRESHOLD = 500_000_000;   // Rp 500M/yr tax-free turnover for Individual (WP OP)
+const UMKM_ANNUAL_CAP = 4_800_000_000;   // Rp 4.8B/yr gross turnover cap for PP 55/2022 & PKP threshold
+const NEAR_CAP_RATIO = 0.85;             // Rp 4.08B warning threshold
+const DEFAULT_MONTHLY_OMZET = 55_000_000;
+
+function clampInt(value, min, max, fallback) {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.max(min, Math.min(max, Math.round(n)));
+}
+
+function normalizeConfig(raw = {}) {
+  const input = raw && typeof raw === 'object' ? raw : {};
+  const taxpayerType = input.taxpayerType === 'entity' ? 'entity' : 'op';
+  const priorYtd = clampInt(input.priorYtd, 0, 10_000_000_000, 0);
+  const baseMonthly = clampInt(input.baseMonthly, 0, 1_500_000_000, DEFAULT_MONTHLY_OMZET);
+  const inspectMonth = clampInt(input.inspectMonth, 1, 12, 10);
+
+  const months = [];
+  const rawMonths = Array.isArray(input.months) ? input.months : null;
+  for (let i = 0; i < 12; i++) {
+    const val = rawMonths && i < rawMonths.length ? rawMonths[i] : baseMonthly;
+    months.push(clampInt(val, 0, 1_500_000_000, baseMonthly));
+  }
+
+  return {
+    schemaVersion: 1,
+    taxpayerType,
+    priorYtd,
+    baseMonthly,
+    months,
+    inspectMonth
+  };
+}
+
+function applyUniformMonthly(rawConfig, monthlyAmount) {
+  const cfg = normalizeConfig(rawConfig);
+  const next = clampInt(monthlyAmount, 0, 1_500_000_000, cfg.baseMonthly);
+  return normalizeConfig({
+    ...cfg,
+    baseMonthly: next,
+    months: Array(12).fill(next)
+  });
+}
+
+function setSingleMonth(rawConfig, monthOneBased, amount) {
+  const cfg = normalizeConfig(rawConfig);
+  const idx = clampInt(monthOneBased, 1, 12, cfg.inspectMonth) - 1;
+  const nextMonths = cfg.months.slice();
+  nextMonths[idx] = clampInt(amount, 0, 1_500_000_000, nextMonths[idx]);
+  return normalizeConfig({
+    ...cfg,
+    months: nextMonths,
+    inspectMonth: idx + 1
+  });
+}
+
+function computeUmkmTax(rawConfig) {
+  const config = normalizeConfig(rawConfig);
+  const isOp = config.taxpayerType === 'op';
+
+  let cum = config.priorYtd;
+  let totalPeriodGross = 0;
+  let totalPeriodTax = 0;
+  let crossingMonth = null;
+  let capCrossingMonth = null;
+  const months = [];
+
+  for (let i = 0; i < 12; i++) {
+    const gross = config.months[i];
+    const prevCum = cum;
+    cum = prevCum + gross;
+
+    const freeUsed = isOp
+      ? Math.max(0, Math.min(cum, OP_FREE_THRESHOLD) - Math.min(prevCum, OP_FREE_THRESHOLD))
+      : 0;
+    const taxable = Math.max(0, gross - freeUsed);
+    const tax = Math.round(taxable * UMKM_RATE);
+    const crossedFree = isOp && prevCum < OP_FREE_THRESHOLD && cum > OP_FREE_THRESHOLD;
+    const crossedCap = prevCum <= UMKM_ANNUAL_CAP && cum > UMKM_ANNUAL_CAP;
+    const overCap = cum > UMKM_ANNUAL_CAP;
+
+    if (crossedFree && crossingMonth === null) crossingMonth = i + 1;
+    if (crossedCap && capCrossingMonth === null) capCrossingMonth = i + 1;
+
+    totalPeriodGross += gross;
+    totalPeriodTax += tax;
+
+    months.push({
+      month: i + 1,
+      gross,
+      prevCum,
+      cum,
+      freeUsed,
+      taxable,
+      tax,
+      overCap,
+      crossedFree,
+      crossedCap
+    });
+  }
+
+  const totalAnnualGross = config.priorYtd + totalPeriodGross;
+  const priorTaxEst = isOp
+    ? Math.round(Math.max(0, config.priorYtd - OP_FREE_THRESHOLD) * UMKM_RATE)
+    : Math.round(config.priorYtd * UMKM_RATE);
+  const totalAnnualTax = priorTaxEst + totalPeriodTax;
+  const freeAllowanceUsed = isOp ? Math.min(totalAnnualGross, OP_FREE_THRESHOLD) : 0;
+  const remainingFreeQuota = isOp ? Math.max(0, OP_FREE_THRESHOLD - totalAnnualGross) : 0;
+  const headroomToCap = UMKM_ANNUAL_CAP - totalAnnualGross;
+  const overCapBy = Math.max(0, totalAnnualGross - UMKM_ANNUAL_CAP);
+  const effectiveRatePct = totalAnnualGross > 0 ? (totalAnnualTax / totalAnnualGross) * 100 : 0;
+
+  let status = 'active';
+  if (totalAnnualGross > UMKM_ANNUAL_CAP) status = 'over';
+  else if (totalAnnualGross >= UMKM_ANNUAL_CAP * NEAR_CAP_RATIO) status = 'near';
+  else if (isOp && totalAnnualGross <= OP_FREE_THRESHOLD) status = 'free';
+
+  const inspected = months[config.inspectMonth - 1];
+
+  return {
+    config,
+    months,
+    priorYtd: config.priorYtd,
+    totalPeriodGross,
+    totalAnnualGross,
+    priorTaxEst,
+    totalPeriodTax,
+    totalAnnualTax,
+    freeAllowanceUsed,
+    remainingFreeQuota,
+    headroomToCap,
+    overCapBy,
+    effectiveRatePct,
+    crossingMonth,
+    capCrossingMonth,
+    status,
+    inspected
+  };
+}
+
+if (typeof module !== 'undefined') {
+  module.exports = {
+    UMKM_RATE,
+    OP_FREE_THRESHOLD,
+    UMKM_ANNUAL_CAP,
+    NEAR_CAP_RATIO,
+    DEFAULT_MONTHLY_OMZET,
+    normalizeConfig,
+    applyUniformMonthly,
+    setSingleMonth,
+    computeUmkmTax
+  };
+}
+</script>
+<script>
+'use strict';
+
+const el = id => document.getElementById(id);
+const storageKey = 'id-umkm-tax.language';
+const stateKey = 'id-umkm-tax.state.v1';
+const language = el('language');
+const dialog = document.querySelector('dialog');
+const toast = el('toast');
+const toastText = el('toastText');
+const undoBtn = el('undoBtn');
+
+const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MONTHS_ID = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
+
+const DEFAULT_STATE = Object.freeze({
+  schemaVersion: 1,
+  taxpayerType: 'op',
+  priorYtd: 0,
+  baseMonthly: DEFAULT_MONTHLY_OMZET,
+  months: Array(12).fill(DEFAULT_MONTHLY_OMZET),
+  inspectMonth: 10
+});
+
+let state = loadState();
+let lastUndoSnapshot = null;
+let toastTimer = 0;
+
+function showToast(message, options = {}) {
+  if (!toast || !toastText) return;
+  const durationMs = options.durationMs ?? 1800;
+  clearTimeout(toastTimer);
+  toastText.textContent = String(message ?? '');
+  if (options.canUndo && undoBtn) {
+    undoBtn.hidden = false;
+    toast.classList.add('has-action');
+  } else if (undoBtn) {
+    undoBtn.hidden = true;
+    toast.classList.remove('has-action');
+  }
+  if (typeof toast.showPopover === 'function') {
+    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+    try { toast.showPopover(); } catch {}
+  }
+  toast.classList.add('show');
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('show', 'has-action');
+    if (undoBtn) undoBtn.hidden = true;
+    if (typeof toast.hidePopover === 'function') {
+      try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+    }
+  }, durationMs);
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem('archive:id-umkm-tax:v002:' + stateKey);
+    if (!raw) return normalizeConfig(DEFAULT_STATE);
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return normalizeConfig(DEFAULT_STATE);
+    return normalizeConfig(parsed);
+  } catch {
+    return normalizeConfig(DEFAULT_STATE);
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem('archive:id-umkm-tax:v002:' + stateKey, JSON.stringify({ ...state, schemaVersion: 1 }));
+  } catch {
+    // Ignore storage quota or private mode restrictions cleanly.
+  }
+}
+
+let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+try { choice ||= matchLanguage(localStorage.getItem('archive:id-umkm-tax:v002:' + storageKey)); } catch {}
+el('version').textContent = RELEASE;
+language.add(new Option('', 'auto'));
+for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name, code));
+
+function currentLang() {
+  return choice || detectLanguage(navigator.languages, navigator.language);
+}
+
+function monthLabel(monthNum, code, hasPrior) {
+  if (hasPrior) return 'M' + monthNum;
+  const list = code === 'id' ? MONTHS_ID : MONTHS_EN;
+  return list[monthNum - 1] || ('M' + monthNum);
+}
+
+function formatRp(amount, code = currentLang()) {
+  const loc = code === 'id' ? 'id-ID' : 'en-US';
+  return 'Rp ' + Math.round(amount).toLocaleString(loc);
+}
+
+function formatRpShort(amount, code = currentLang()) {
+  const abs = Math.abs(amount);
+  if (abs >= 1_000_000_000) {
+    const unit = code === 'id' ? ' M' : 'B';
+    return 'Rp ' + (amount / 1_000_000_000).toFixed(2) + unit;
+  }
+  if (abs >= 1_000_000) {
+    const unit = code === 'id' ? ' jt' : 'M';
+    return 'Rp ' + Math.round(amount / 1_000_000) + unit;
+  }
+  return formatRp(amount, code);
+}
+
+function translate() {
+  const code = currentLang();
+  const t = messages[code];
+  document.documentElement.lang = code;
+  document.documentElement.dir = 'ltr';
+  document.title = t.appTitle;
+  el('appTitle').textContent = t.appTitle;
+  language.options[0].textContent = t.auto;
+  language.value = choice || 'auto';
+  for (const id of ['language', 'help', 'close']) {
+    const node = el(id);
+    if (node) node.setAttribute('aria-label', t[id]);
+  }
+  for (const node of document.querySelectorAll('[data-text]')) {
+    const key = node.dataset.text;
+    if (Object.hasOwn(t, key)) node.textContent = t[key];
+  }
+  const moreApps = el('moreApps');
+  if (moreApps) moreApps.setAttribute('aria-label', t.moreAppsAria);
+  const fb = el('feedback');
+  if (fb) {
+    const ver = typeof RELEASE === 'string' ? RELEASE : '';
+    const params = new URLSearchParams({ app: 'id-umkm-tax', v: ver, lang: code });
+    fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+  }
+  render();
+}
+
+language.onchange = () => {
+  choice = matchLanguage(language.value);
+  try {
+    if (choice) localStorage.setItem('archive:id-umkm-tax:v002:' + storageKey, choice);
+    else localStorage.removeItem('archive:id-umkm-tax:v002:' + storageKey);
+  } catch {}
+  if (location.protocol !== 'file:') {
+    const url = new URL(location.href);
+    url.searchParams.delete('lang');
+    history.replaceState(null, '', url);
+  }
+  translate();
+};
+
+window.addEventListener('languagechange', () => { if (!choice) translate(); });
+el('help').onclick = () => dialog.showModal();
+
+function svgEl(tag, attrs = {}, text = '') {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
+  if (text) node.textContent = text;
+  return node;
+}
+
+function renderChart(result) {
+  const svg = el('trackerSvg');
+  if (!svg) return;
+  const code = currentLang();
+  const hasPrior = result.priorYtd > 0;
+  const W = 640;
+  const H = 236;
+  const pad = { top: 24, right: 18, bottom: 28, left: 60 };
+  const plotW = W - pad.left - pad.right;
+  const plotH = H - pad.top - pad.bottom;
+
+  const maxCum = Math.max(
+    650_000_000,
+    result.totalAnnualGross * 1.12,
+    result.config.taxpayerType === 'op' ? OP_FREE_THRESHOLD * 1.25 : 650_000_000
+  );
+  const yOf = val => pad.top + (1 - Math.min(maxCum, Math.max(0, val)) / maxCum) * plotH;
+  const colW = plotW / 12;
+  const barW = Math.min(30, colW * 0.62);
+
+  const nodes = [];
+
+  // Horizontal gridlines (3 steps)
+  for (let s = 0; s <= 3; s++) {
+    const v = (maxCum * s) / 3;
+    const y = yOf(v);
+    nodes.push(svgEl('line', {
+      x1: pad.left, y1: y, x2: W - pad.right, y2: y,
+      stroke: '#e2e0d5', 'stroke-width': 1
+    }));
+    if (s > 0) {
+      nodes.push(svgEl('text', {
+        x: pad.left - 8, y: y + 4,
+        'text-anchor': 'end', fill: '#5b665e', 'font-size': 10.5
+      }, formatRpShort(v, code)));
+    }
+  }
+
+  // Rp 500M Tax-Free Threshold horizontal line (WP OP)
+  if (result.config.taxpayerType === 'op' && OP_FREE_THRESHOLD <= maxCum) {
+    const yFree = yOf(OP_FREE_THRESHOLD);
+    nodes.push(svgEl('line', {
+      x1: pad.left, y1: yFree, x2: W - pad.right, y2: yFree,
+      stroke: '#2f5746', 'stroke-width': 1.5, 'stroke-dasharray': '5 4'
+    }));
+    nodes.push(svgEl('text', {
+      x: W - pad.right, y: Math.max(13, yFree - 5),
+      'text-anchor': 'end', fill: '#2f5746', 'font-size': 10.5, 'font-weight': 700
+    }, code === 'id' ? 'Batas bebas Rp 500 jt' : 'Rp 500M free'));
+  }
+
+  // Rp 4.8B Annual Cap horizontal line (when within chart scale)
+  if (UMKM_ANNUAL_CAP <= maxCum) {
+    const yCap = yOf(UMKM_ANNUAL_CAP);
+    nodes.push(svgEl('line', {
+      x1: pad.left, y1: yCap, x2: W - pad.right, y2: yCap,
+      stroke: '#a63429', 'stroke-width': 1.5, 'stroke-dasharray': '4 3'
+    }));
+    nodes.push(svgEl('text', {
+      x: pad.left + 4, y: Math.max(13, yCap - 5),
+      'text-anchor': 'start', fill: '#a63429', 'font-size': 10.5, 'font-weight': 700
+    }, code === 'id' ? 'Batas PP 55: Rp 4,8 M' : 'Rp 4.8B cap'));
+  }
+
+  // Cumulative bars & polyline
+  const polyPts = [];
+  for (let i = 0; i < 12; i++) {
+    const m = result.months[i];
+    const cx = pad.left + colW * (i + 0.5);
+    const barX = cx - barW / 2;
+    const barTop = yOf(m.cum);
+    const barBottom = yOf(0);
+    const selected = m.month === result.config.inspectMonth;
+
+    let fill = '#2f5746';
+    if (m.overCap) fill = '#a63429';
+    else if (m.tax > 0) fill = '#d9a441';
+
+    if (selected) {
+      nodes.push(svgEl('rect', {
+        x: pad.left + colW * i + 2, y: pad.top,
+        width: colW - 4, height: plotH, rx: 6,
+        fill: '#252f28', 'fill-opacity': 0.06
+      }));
+    }
+
+    nodes.push(svgEl('rect', {
+      x: barX, y: barTop, width: barW, height: Math.max(2, barBottom - barTop), rx: 4,
+      fill, 'fill-opacity': selected ? 0.96 : 0.72,
+      stroke: selected ? '#252f28' : 'none', 'stroke-width': selected ? 1.5 : 0
+    }));
+
+    polyPts.push(`${cx.toFixed(1)},${barTop.toFixed(1)}`);
+
+    nodes.push(svgEl('text', {
+      x: cx, y: H - 9, 'text-anchor': 'middle',
+      fill: selected ? '#252f28' : '#5b665e',
+      'font-size': 11, 'font-weight': selected ? 700 : 500
+    }, monthLabel(m.month, code, hasPrior)));
+  }
+
+  nodes.push(svgEl('polyline', {
+    fill: 'none', stroke: '#252f28', 'stroke-width': 1.8, 'stroke-opacity': 0.65,
+    'stroke-linejoin': 'round', points: polyPts.join(' ')
+  }));
+
+  svg.replaceChildren(...nodes);
+}
+
+function render() {
+  const code = currentLang();
+  const t = messages[code];
+  const result = computeUmkmTax(state);
+  state = result.config;
+  const hasPrior = result.priorYtd > 0;
+
+  // Hero card
+  el('heroLabel').textContent = hasPrior ? t.heroLabelWithPrior : t.heroLabel;
+  const pill = el('statusPill');
+  const statusMap = {
+    free: t.statusFree,
+    active: t.statusActive,
+    near: t.statusNear,
+    over: t.statusOver
+  };
+  pill.dataset.status = result.status;
+  pill.textContent = statusMap[result.status];
+
+  el('annualTaxValue').textContent = formatRp(result.totalPeriodTax, code);
+  const insp = result.inspected;
+  const inspName = monthLabel(insp.month, code, hasPrior);
+  el('monthMeta').textContent = t.monthMeta
+    .replace('{m}', inspName)
+    .replace('{tax}', formatRp(insp.tax, code));
+
+  el('effectiveMeta').textContent = t.effectiveMeta
+    .replace('{rate}', result.effectiveRatePct.toFixed(2))
+    .replace('{gross}', formatRp(result.totalAnnualGross, code));
+
+  const pct = Math.min(100, (result.totalAnnualGross / UMKM_ANNUAL_CAP) * 100);
+  const fill = el('meterFill');
+  fill.style.width = pct.toFixed(1) + '%';
+  fill.dataset.status = result.status;
+  el('meterFreeMark').hidden = state.taxpayerType !== 'op';
+
+  if (result.overCapBy > 0) {
+    el('thresholdLabel').textContent = t.overCapByLabel;
+    el('thresholdValue').textContent = '−' + formatRp(result.overCapBy, code);
+  } else if (state.taxpayerType === 'op' && result.totalAnnualGross <= OP_FREE_THRESHOLD) {
+    el('thresholdLabel').textContent = t.freeQuotaLabel;
+    el('thresholdValue').textContent = formatRp(result.remainingFreeQuota, code);
+  } else {
+    el('thresholdLabel').textContent = t.capHeadroomLabel;
+    el('thresholdValue').textContent = formatRp(result.headroomToCap, code);
+  }
+
+  // Taxpayer buttons
+  el('btnOp').setAttribute('aria-pressed', String(state.taxpayerType === 'op'));
+  el('btnEntity').setAttribute('aria-pressed', String(state.taxpayerType === 'entity'));
+
+  // Numeric inputs sync
+  const monthlyMil = +(state.baseMonthly / 1_000_000).toFixed(2);
+  if (document.activeElement !== el('monthlyInput')) el('monthlyInput').value = String(monthlyMil);
+  el('monthlyRange').value = String(Math.min(450, Math.round(monthlyMil)));
+
+  const priorMil = +(state.priorYtd / 1_000_000).toFixed(2);
+  if (document.activeElement !== el('priorInput')) el('priorInput').value = String(priorMil);
+  el('priorRange').value = String(Math.min(4800, Math.round(priorMil)));
+  el('priorEquiv').textContent = t.priorNote.replace('{idr}', Math.round(state.priorYtd).toLocaleString(code === 'id' ? 'id-ID' : 'en-US'));
+
+  // Month inspector & per-month editor
+  el('inspectMonth').value = String(state.inspectMonth);
+  el('inspectMonthLabel').textContent = `${inspName} (M${insp.month})`;
+  const mMil = +(insp.gross / 1_000_000).toFixed(2);
+  if (document.activeElement !== el('monthOmzetInput')) el('monthOmzetInput').value = String(mMil);
+
+  el('bdMonthGross').textContent = formatRp(insp.gross, code);
+  el('bdCumYtd').textContent = formatRp(insp.cum, code);
+  el('bdTaxable').textContent = formatRp(insp.taxable, code);
+  el('bdMonthTax').textContent = formatRp(insp.tax, code);
+
+  // Crossing & cap advisory hint
+  const hint = el('crossingHint');
+  if (result.capCrossingMonth !== null) {
+    hint.dataset.tone = 'over';
+    hint.textContent = t.crossingHintOver.replace('{m}', monthLabel(result.capCrossingMonth, code, hasPrior));
+  } else {
+    hint.dataset.tone = 'normal';
+    if (state.taxpayerType === 'entity') {
+      hint.textContent = t.crossingHintEntity;
+    } else if (result.crossingMonth !== null) {
+      hint.textContent = t.crossingHintFree.replace('{m}', monthLabel(result.crossingMonth, code, hasPrior));
+    } else {
+      hint.textContent = t.crossingHintNone;
+    }
+  }
+
+  renderChart(result);
+}
+
+// Event wiring
+el('btnOp').onclick = () => {
+  state = normalizeConfig({ ...state, taxpayerType: 'op' });
+  saveState();
+  render();
+};
+
+el('btnEntity').onclick = () => {
+  state = normalizeConfig({ ...state, taxpayerType: 'entity' });
+  saveState();
+  render();
+};
+
+function updateUniformMonthly(mil) {
+  const idr = Math.max(0, Math.round(mil * 1_000_000));
+  state = applyUniformMonthly(state, idr);
+  saveState();
+  render();
+}
+
+el('monthlyDown').onclick = () => updateUniformMonthly(Math.max(0, state.baseMonthly / 1_000_000 - 5));
+el('monthlyUp').onclick = () => updateUniformMonthly(Math.min(1500, state.baseMonthly / 1_000_000 + 5));
+el('monthlyInput').oninput = () => {
+  const v = Number(el('monthlyInput').value);
+  if (Number.isFinite(v) && v >= 0) updateUniformMonthly(v);
+};
+el('monthlyInput').onblur = () => { el('monthlyInput').value = String(+(state.baseMonthly / 1_000_000).toFixed(2)); };
+el('monthlyRange').oninput = () => updateUniformMonthly(Number(el('monthlyRange').value));
+
+function updatePriorYtd(mil) {
+  const idr = Math.max(0, Math.round(mil * 1_000_000));
+  state = normalizeConfig({ ...state, priorYtd: idr });
+  saveState();
+  render();
+}
+
+el('priorDown').onclick = () => updatePriorYtd(Math.max(0, state.priorYtd / 1_000_000 - 50));
+el('priorUp').onclick = () => updatePriorYtd(Math.min(10000, state.priorYtd / 1_000_000 + 50));
+el('priorInput').oninput = () => {
+  const v = Number(el('priorInput').value);
+  if (Number.isFinite(v) && v >= 0) updatePriorYtd(v);
+};
+el('priorInput').onblur = () => { el('priorInput').value = String(+(state.priorYtd / 1_000_000).toFixed(2)); };
+el('priorRange').oninput = () => updatePriorYtd(Number(el('priorRange').value));
+
+el('inspectMonth').oninput = () => {
+  state = normalizeConfig({ ...state, inspectMonth: Number(el('inspectMonth').value) });
+  saveState();
+  render();
+};
+
+function updateSelectedMonth(mil) {
+  const idr = Math.max(0, Math.round(mil * 1_000_000));
+  state = setSingleMonth(state, state.inspectMonth, idr);
+  saveState();
+  render();
+}
+
+el('monthDown').onclick = () => {
+  const cur = state.months[state.inspectMonth - 1] / 1_000_000;
+  updateSelectedMonth(Math.max(0, cur - 5));
+};
+el('monthUp').onclick = () => {
+  const cur = state.months[state.inspectMonth - 1] / 1_000_000;
+  updateSelectedMonth(Math.min(1500, cur + 5));
+};
+el('monthOmzetInput').oninput = () => {
+  const v = Number(el('monthOmzetInput').value);
+  if (Number.isFinite(v) && v >= 0) updateSelectedMonth(v);
+};
+el('monthOmzetInput').onblur = () => {
+  el('monthOmzetInput').value = String(+(state.months[state.inspectMonth - 1] / 1_000_000).toFixed(2));
+};
+
+// Direct click/scrub on SVG bars
+el('trackerSvg').addEventListener('pointerdown', e => {
+  const svg = el('trackerSvg');
+  const rect = svg.getBoundingClientRect();
+  if (!rect.width) return;
+  const svgX = ((e.clientX - rect.left) / rect.width) * 640;
+  const padLeft = 60;
+  const plotW = 640 - 60 - 18;
+  const idx = Math.max(1, Math.min(12, Math.floor(((svgX - padLeft) / plotW) * 12) + 1));
+  state = normalizeConfig({ ...state, inspectMonth: idx });
+  saveState();
+  render();
+});
+
+async function copyTextWithFallback(text, okMsg, failMsg) {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(okMsg);
+      return;
+    } catch {}
+  }
+  try {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.append(area);
+    area.select();
+    const ok = document.execCommand('copy');
+    area.remove();
+    showToast(ok ? okMsg : failMsg);
+  } catch {
+    showToast(failMsg);
+  }
+}
+
+el('copySummary').onclick = async () => {
+  const code = currentLang();
+  const t = messages[code];
+  const res = computeUmkmTax(state);
+  const mLabel = monthLabel(res.inspected.month, code, res.priorYtd > 0);
+  const text = t.summaryTemplate
+    .replace('{type}', state.taxpayerType === 'op' ? t.typeOp : t.typeEntity)
+    .replace('{gross}', formatRp(res.totalAnnualGross, code))
+    .replace('{tax}', formatRp(res.totalPeriodTax, code))
+    .replace('{rate}', res.effectiveRatePct.toFixed(2))
+    .replace('{monthLabel}', mLabel)
+    .replace('{mGross}', formatRp(res.inspected.gross, code))
+    .replace('{mTax}', formatRp(res.inspected.tax, code))
+    .replace('{cap}', res.headroomToCap >= 0 ? formatRp(res.headroomToCap, code) : '−' + formatRp(res.overCapBy, code));
+  await copyTextWithFallback(text, t.copied, t.copyFallback);
+};
+
+// Share button inside Help dialog (R053 personal tool)
+el('share').onclick = async () => {
+  const code = currentLang();
+  const t = messages[code];
+  const url = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : '';
+  const title = document.title;
+  const summary = url ? `${title} — ${url}` : title;
+  if (typeof navigator.share === 'function') {
+    try {
+      await navigator.share(url ? { title, text: title, url } : { title, text: title });
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+  await copyTextWithFallback(summary, t.shareCopied, t.shareFailed);
+};
+
+el('resetBtn').onclick = () => {
+  lastUndoSnapshot = { ...state, months: state.months.slice() };
+  state = normalizeConfig(DEFAULT_STATE);
+  saveState();
+  render();
+  showToast(messages[currentLang()].resetDone, { durationMs: 4200, canUndo: true });
+};
+
+undoBtn.onclick = () => {
+  if (!lastUndoSnapshot) return;
+  state = normalizeConfig(lastUndoSnapshot);
+  lastUndoSnapshot = null;
+  saveState();
+  render();
+  clearTimeout(toastTimer);
+  toast.classList.remove('show', 'has-action');
+  undoBtn.hidden = true;
+  if (typeof toast.hidePopover === 'function') {
+    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+  }
+};
+
+// Global keyboard shortcut '?' to open Help when not typing in an input
+document.addEventListener('keydown', event => {
+  if (event.key === '?' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    if (!dialog.open) {
+      event.preventDefault();
+      dialog.showModal();
+    }
+  }
+});
+
+// Global error boundary fallback
+window.addEventListener('error', () => {
+  showToast('Unexpected error. Use Reset if display looks wrong.', { durationMs: 3000 });
+});
+window.addEventListener('unhandledrejection', () => {
+  showToast('Unexpected error. Use Reset if display looks wrong.', { durationMs: 3000 });
+});
+
+translate();
+</script>
+<script>
+(function enableDownload() {
+  if (!/^https?:$/.test(location.protocol)) return;
+  const link = document.createElement('a');
+  link.href = location.pathname;
+  link.download = 'id-umkm-tax-' + RELEASE + '.html';
+  link.dataset.text = 'download';
+  link.textContent = messages[document.documentElement.lang].download;
+  document.querySelector('dialog footer')?.prepend(link);
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || !event.cancelable || event.altKey || event.shiftKey ||
+        event.ctrlKey === event.metaKey || event.key.toLowerCase() !== 's') return;
+    event.preventDefault();
+    if (!event.repeat) link.click();
+  });
+})();
+</script>
+</body>
+</html>

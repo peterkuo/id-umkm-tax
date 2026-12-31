@@ -1,6 +1,6 @@
 # id-umkm-tax 專案知識庫
 
-> 最後壓縮日期：2026-12-27
+> 最後壓縮日期：2027-01-01
 > 本檔為 `id-umkm-tax` 專案專屬知識（純標準 Markdown、隨專案 Git 保存，換任何 AI 皆可無痛接手；壓縮後建議 ≤ 150 行）。完整規則見 `../webapp-kit/docs/KNOWLEDGE.md`。
 
 ## ⚠️ 待裁決衝突／待確認是否過時
@@ -26,6 +26,8 @@
 - `2026-12-27`｜WP OP Rp 500M 跨月累計計算真相｜依印尼稅局（DJP）PP 55/2022 第 60 條規範，WP OP 並非全年總額一次結算，而是**按月累計營業額**：累計未達 Rp 500M 的月份稅額為 Rp 0；剛跨越 Rp 500M 的那個月份，**僅就超過 Rp 500M 的差額**乘以 0.5%；之後各月全額乘以 0.5%。本專案 `calc.js` 逐月累加精確計算 `freeUsed` 與 `taxable`，並於圖表直接標示跨界月份。
 - `2026-12-27`｜跨過 Rp 4.8B 上限的稅制效果｜依 PP 55/2022 規定，若當年度累計營業額超過 Rp 4.8B，**該年度結束前仍適用 0.5% 最終稅率**，並自下一課稅年度起改採一般所得稅制（同時觸及 PKP 加值稅登記門檻）。因此超過 Rp 4.8B 時仍計算當期 0.5% 稅額並發出紅色轉制／PKP 警示，不強行歸零或套用未知累進稅率。
 - `2026-12-27`｜離線封存與雙白名單相容性｜`tools/history.mjs` 與 `tools/verify.mjs` 僅放行精確 `#moreApps` 網址與 `#feedback` 前綴，且限制 `localStorage` 只呼叫 `getItem/setItem/removeItem`；所有 SVG 皆直接內聯繪製，確保離線單檔與 CSP 沙盒完全相容。
+- `2027-01-01`｜PP 20/2026（2026-04-22 生效）對 `entity` 資格之限縮｜`law-evidence.mjs`（`tax-ID-law`）指出 PP 20/2026 修訂 PP 55/2022 Pasal 56–58：0.5% 最終稅限於 WP OP 與 PT Perorangan（取消原 7／4 年上限）及 Koperasi（最長 4 年）；**2026-04-22 起新設一般 CV、Firma、普通 PT、BUMDes 不再適用 0.5%**（既設者僅於 Pasal II 過渡期內續用），且自由業含創作者排除、營收依家庭經濟單位合併計算。本專案 `entity` 模式已改標註「Eligible entity / Badan memenuhi syarat」並於說明頁與 `LAW_META.exclusions` 完整揭露；是否新增「新設一般 CV/PT 排除分流」待獨立 R0 覆核決定。
+- `2027-01-01`｜`calculator-kit` 單引擎 BigInt DAG 平衡前綴和設計｜12 個月累計營業額 `cum1..cum12` 若線性累加加上 per-month 稅額與總和，易逼近 `BUDGET_LIMITS.maxDagDepth = 32`；改採平衡二元前綴和樹（`p1_2..totalPeriodGross` 與 `crossingMonth` 單點求和）將最大 DAG 深度壓在 ≤ 18，且 `effectiveRateBps` 以 `safeGrossDen = hasAnnualGross ? cum12 : 1` 避開 DAG 全節點 eager 評估時 `totalAnnualGross === 0` 的除零誤拒。
 
 ## ⭐ 第三層：核心決策與踩坑解法
 
@@ -38,4 +40,4 @@
 
 ## 📥 第四層：近期討論收件區（待壓縮）
 
-（目前無）
+- `2027-01-01`｜A 軌同位取代 `v003`｜完成 `calculator-kit` v1.1.0 編譯與單引擎替換（270 節點／101 輸出／13 獨立 Oracle／2,200 組雙引擎 0 差異／`v1<->v2` 雙向無損遷移與回退／桌機雙欄＋SVG 標籤描邊／評審團 2.1 自評 94 分），並已併入 `phase6` `syncAmountRange` 與 `phase9` `#language`／`data-region="ID"` 既有修正。待共用庫覆核 `tax-ID-law` `mismatch` 證據狀態與更新 `regional-inventory.json`。

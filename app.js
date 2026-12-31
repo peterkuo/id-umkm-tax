@@ -1,8 +1,10 @@
 'use strict';
 
 const el = id => document.getElementById(id);
-const storageKey = 'id-umkm-tax.language';
-const stateKey = 'id-umkm-tax.state.v1';
+const storageKey = STORAGE_KEYS.language;
+const stateKey = STORAGE_KEYS.stateV1;
+const stateV2Key = STORAGE_KEYS.stateV2;
+let v2WriteBlocked = false;
 const language = el('language');
 const dialog = document.querySelector('dialog');
 const toast = el('toast');
@@ -52,20 +54,58 @@ function showToast(message, options = {}) {
 }
 
 function loadState() {
+  v2WriteBlocked = false;
   try {
+    const rawV2 = localStorage.getItem(stateV2Key);
+    if (rawV2 !== null) {
+      let parsedV2;
+      try {
+        parsedV2 = JSON.parse(rawV2);
+      } catch {
+        v2WriteBlocked = true;
+        return normalizeConfig(DEFAULT_STATE);
+      }
+      if (typeof parsedV2?.schemaVersion === 'number' && parsedV2.schemaVersion > 2) {
+        v2WriteBlocked = true;
+        return normalizeConfig(DEFAULT_STATE);
+      }
+      if (isValidStateV2(parsedV2)) {
+        const proj = projectV2ToV1(parsedV2);
+        return proj.lossless ? normalizeConfig(proj.v1State) : normalizeConfig(DEFAULT_STATE);
+      }
+      v2WriteBlocked = true;
+      return normalizeConfig(DEFAULT_STATE);
+    }
+
     const raw = localStorage.getItem(stateKey);
     if (!raw) return normalizeConfig(DEFAULT_STATE);
     const parsed = JSON.parse(raw);
     if (!parsed || typeof parsed !== 'object') return normalizeConfig(DEFAULT_STATE);
-    return normalizeConfig(parsed);
+    const norm = normalizeConfig(parsed);
+    const candidateV2 = transformV1ToV2(norm);
+    if (isValidStateV2(candidateV2)) {
+      const serialized = JSON.stringify(candidateV2);
+      if (localStorage.getItem(stateV2Key) === null) {
+        localStorage.setItem(stateV2Key, serialized);
+      }
+    }
+    return norm;
   } catch {
     return normalizeConfig(DEFAULT_STATE);
   }
 }
 
-function saveState() {
+function saveState(forceClearBlocked = false) {
   try {
-    localStorage.setItem(stateKey, JSON.stringify({ ...state, schemaVersion: 1 }));
+    if (forceClearBlocked) v2WriteBlocked = false;
+    const v1State = { ...state, schemaVersion: 1 };
+    localStorage.setItem(stateKey, JSON.stringify(v1State));
+    if (!v2WriteBlocked) {
+      const v2State = transformV1ToV2(v1State);
+      if (isValidStateV2(v2State)) {
+        localStorage.setItem(stateV2Key, JSON.stringify(v2State));
+      }
+    }
   } catch {
     // Ignore storage quota or private mode restrictions cleanly.
   }
@@ -204,7 +244,8 @@ function renderChart(result) {
     }));
     nodes.push(svgEl('text', {
       x: W - pad.right, y: Math.max(13, yFree - 5),
-      'text-anchor': 'end', fill: '#2f5746', 'font-size': 10.5, 'font-weight': 700
+      'text-anchor': 'end', fill: '#2f5746', 'font-size': 10.5, 'font-weight': 700,
+      stroke: '#f5f3ec', 'stroke-width': 3.5, 'stroke-linejoin': 'round', style: 'paint-order: stroke fill'
     }, code === 'id' ? 'Batas bebas Rp 500 jt' : 'Rp 500M free'));
   }
 
@@ -217,7 +258,8 @@ function renderChart(result) {
     }));
     nodes.push(svgEl('text', {
       x: pad.left + 4, y: Math.max(13, yCap - 5),
-      'text-anchor': 'start', fill: '#a63429', 'font-size': 10.5, 'font-weight': 700
+      'text-anchor': 'start', fill: '#a63429', 'font-size': 10.5, 'font-weight': 700,
+      stroke: '#f5f3ec', 'stroke-width': 3.5, 'stroke-linejoin': 'round', style: 'paint-order: stroke fill'
     }, code === 'id' ? 'Batas PP 55: Rp 4,8 M' : 'Rp 4.8B cap'));
   }
 
@@ -320,7 +362,7 @@ function render() {
   // Numeric inputs sync
   const monthlyMil = +(state.baseMonthly / 1_000_000).toFixed(2);
   if (document.activeElement !== el('monthlyInput')) el('monthlyInput').value = String(monthlyMil);
-  el('monthlyRange').value = String(Math.min(450, Math.round(monthlyMil)));
+  syncAmountRange(el('monthlyRange'), monthlyMil, 0, 450, 5);
 
   const priorMil = +(state.priorYtd / 1_000_000).toFixed(2);
   if (document.activeElement !== el('priorInput')) el('priorInput').value = String(priorMil);
@@ -507,7 +549,7 @@ el('share').onclick = async () => {
 el('resetBtn').onclick = () => {
   lastUndoSnapshot = { ...state, months: state.months.slice() };
   state = normalizeConfig(DEFAULT_STATE);
-  saveState();
+  saveState(true);
   render();
   showToast(messages[currentLang()].resetDone, { durationMs: 4200, canUndo: true });
 };
@@ -547,3 +589,17 @@ window.addEventListener('unhandledrejection', () => {
 });
 
 translate();
+
+// Anchor the original step at the accepted amount. Keep the window while
+// dragging so the opposite arrow can return to the starting amount.
+function syncAmountRange(range, value, low, high, step) {
+  const ticks = n => Math.floor(n / step + 1e-8);
+  const offset = (value - Number(range.min)) / step;
+  if (Number(range.step) !== step || value < Number(range.min) ||
+      value > Number(range.max) || Math.abs(offset - Math.round(offset)) > 1e-8) {
+    range.step = String(step);
+    range.min = String(+(value - Math.max(0, ticks(value - low)) * step).toFixed(8));
+    range.max = String(+(value + Math.max(0, ticks(high - value)) * step).toFixed(8));
+  }
+  range.value = String(value);
+}

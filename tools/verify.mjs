@@ -432,3 +432,50 @@ test('interactive controls with ids in index.html are wired in scripts', () => {
     assert.ok(wired, `Orphan <${tag} id="${id}"> in index.html is never referenced by any script`);
   }
 });
+
+test('calculator-kit adapter exposes LAW_META, rejects out-of-window dates, and supports lossless v1<->v2 migration', () => {
+  assert.equal(calc.LAW_META.region, 'ID');
+  assert.equal(calc.LAW_META.taxYear, 2026);
+  assert.equal(calc.LAW_META.effectiveFrom, '2026-01-01');
+  assert.equal(calc.LAW_META.effectiveTo, '2026-12-31');
+  assert.equal(calc.LAW_META.reviewDue, '2027-01-01');
+  assert.equal(calc.STORAGE_KEYS.stateV1, 'id-umkm-tax.state.v1');
+  assert.equal(calc.STORAGE_KEYS.stateV2, 'id-umkm-tax.state.v2');
+
+  const inWin = calc.computeUmkmTax({ taxpayerType: 'individual', priorYtd: 0, months: [500_000_000, ...Array(11).fill(0)] }, { evaluationDate: '2026-06-01' });
+  assert.equal(inWin.ok, true);
+  assert.equal(inWin.ruleSetId, 'id-umkm-2026');
+  assert.equal(inWin.pphFinalIdr, 0);
+  assert.equal(inWin.eligible, true);
+
+  // Out-of-window date must never silently fall back to stale 2026 rates
+  const outWin = calc.computeUmkmTax({ taxpayerType: 'op', priorYtd: 0, months: Array(12).fill(55_000_000) }, { evaluationDate: '2027-01-01' });
+  assert.equal(outWin.ok, false);
+  assert.equal(outWin.actionsAllowed, false);
+  assert.equal(outWin.reason, 'date-outside-all-rulesets');
+
+  // Lossless v1 <-> v2 migration round-trip & invalid/future schema guards
+  const sampleV1 = calc.normalizeConfig({ taxpayerType: 'op', priorYtd: 120_000_000, baseMonthly: 60_000_000, months: Array(12).fill(60_000_000), inspectMonth: 7 });
+  const v2 = calc.transformV1ToV2(sampleV1);
+  assert.equal(v2.schemaVersion, 2);
+  assert.equal(v2.taxpayerType, 'individual');
+  assert.equal(calc.isValidStateV2(v2), true);
+  const back = calc.projectV2ToV1(v2);
+  assert.equal(back.lossless, true);
+  assert.deepEqual(back.v1State, sampleV1);
+  assert.equal(calc.isValidStateV2({ ...v2, schemaVersion: 3 }), false);
+  assert.equal(calc.isValidStateV2({ ...v2, priorYtd: -1 }), false);
+  assert.equal(calc.isValidStateV2({ ...v2, months: [1, 2] }), false);
+
+  // Both UI languages reflect PP 20/2026 eligibility updates
+  for (const lang of ['en', 'id']) {
+    assert.match(messages[lang].taxRuleNote, /PP 20\/2026/);
+    assert.match(messages[lang].taxRuleNote, /PT Perorangan/);
+    assert.match(messages[lang].taxRuleNote, /Koperasi/);
+    assert.match(messages[lang].disclaimerShort, /2027-01-01/);
+  }
+  // Browser bundle scripts wired cleanly
+  const page = read('index.html');
+  assert.match(page, /src="\.\/calc-kit\.js"/);
+  assert.match(page, /src="\.\/calc-descriptor\.js"/);
+});
